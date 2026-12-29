@@ -6750,7 +6750,14 @@ NrM2x4Nira6Parser9AstWalker* NrnM2x4Nira6Parser9AstWalker(void);
 static void NrdM2x4Nira8Analyzer19_CandidateCollector(NrxObject* _obj);
 void NrmM2x4Nira8Analyzer19_CandidateCollector_walkExpr(NrM2x4Nira8Analyzer19_CandidateCollector* Nr_self, NrM2x4Nira6Parser4Node* Nr_expr);
 void NrmM2x4Nira8Analyzer19_CandidateCollector_onStmt(NrM2x4Nira8Analyzer19_CandidateCollector* Nr_self, NrM2x4Nira6Parser4Node* Nr_stmt);
-static const NryVt_NrM2x4Nira6Parser9AstWalker NryVtable_NrM2x4Nira8Analyzer19_CandidateCollector = {
+typedef struct NryVt_NrM2x4Nira8Analyzer19_CandidateCollector {
+    void (*onStmt)(void*, NrM2x4Nira6Parser4Node*);
+    void (*onExpr)(void*, NrM2x4Nira6Parser4Node*);
+    void (*walkStmt)(void*, NrM2x4Nira6Parser4Node*);
+    void (*walkExpr)(void*, NrM2x4Nira6Parser4Node*);
+} NryVt_NrM2x4Nira8Analyzer19_CandidateCollector;
+
+static const NryVt_NrM2x4Nira8Analyzer19_CandidateCollector NryVtable_NrM2x4Nira8Analyzer19_CandidateCollector = {
     (void(*)(void*, NrM2x4Nira6Parser4Node*))NrmM2x4Nira8Analyzer19_CandidateCollector_onStmt,
     (void(*)(void*, NrM2x4Nira6Parser4Node*))NrmM2x4Nira6Parser9AstWalker_onExpr,
     (void(*)(void*, NrM2x4Nira6Parser4Node*))NrmM2x4Nira6Parser9AstWalker_walkStmt,
@@ -7177,77 +7184,121 @@ void NrcM2x4Nira6Parser4Node(NrM2x4Nira6Parser4Node* Nr_self, NrM2x4Nira6Parser5
 NrM2x4Nira6Parser4Node* NrnM2x4Nira6Parser4Node(NrM2x4Nira6Parser5Range Nr_range);
 
 static void NrdM2x4Nira6Parser6Source(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser6Source = {
+typedef struct NryVt_NrM2x4Nira6Parser6Source {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser6Source;
+
+static const NryVt_NrM2x4Nira6Parser6Source NryVtable_NrM2x4Nira6Parser6Source = {
 };
 
 void NrcM2x4Nira6Parser6Source(NrM2x4Nira6Parser6Source* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser4Node Nr_body);
 NrM2x4Nira6Parser6Source* NrnM2x4Nira6Parser6Source(NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser4Node Nr_body);
 
 static void NrdM2x4Nira6Parser5Block(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser5Block = {
+typedef struct NryVt_NrM2x4Nira6Parser5Block {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser5Block;
+
+static const NryVt_NrM2x4Nira6Parser5Block NryVtable_NrM2x4Nira6Parser5Block = {
 };
 
 void NrcM2x4Nira6Parser5Block(NrM2x4Nira6Parser5Block* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser4Node Nr_body);
 NrM2x4Nira6Parser5Block* NrnM2x4Nira6Parser5Block(NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser4Node Nr_body);
 
 static void NrdM2x4Nira6Parser6Import(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser6Import = {
+typedef struct NryVt_NrM2x4Nira6Parser6Import {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser6Import;
+
+static const NryVt_NrM2x4Nira6Parser6Import NryVtable_NrM2x4Nira6Parser6Import = {
 };
 
 void NrcM2x4Nira6Parser6Import(NrM2x4Nira6Parser6Import* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrA6String Nr_path);
 NrM2x4Nira6Parser6Import* NrnM2x4Nira6Parser6Import(NrM2x4Nira6Parser5Range Nr_range, NrA6String Nr_path);
 
 static void NrdM2x4Nira6Parser11NullLiteral(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser11NullLiteral = {
+typedef struct NryVt_NrM2x4Nira6Parser11NullLiteral {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser11NullLiteral;
+
+static const NryVt_NrM2x4Nira6Parser11NullLiteral NryVtable_NrM2x4Nira6Parser11NullLiteral = {
 };
 
 void NrcM2x4Nira6Parser11NullLiteral(NrM2x4Nira6Parser11NullLiteral* Nr_self, NrM2x4Nira6Parser5Range Nr_range);
 NrM2x4Nira6Parser11NullLiteral* NrnM2x4Nira6Parser11NullLiteral(NrM2x4Nira6Parser5Range Nr_range);
 
 static void NrdM2x4Nira6Parser11BoolLiteral(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser11BoolLiteral = {
+typedef struct NryVt_NrM2x4Nira6Parser11BoolLiteral {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser11BoolLiteral;
+
+static const NryVt_NrM2x4Nira6Parser11BoolLiteral NryVtable_NrM2x4Nira6Parser11BoolLiteral = {
 };
 
 void NrcM2x4Nira6Parser11BoolLiteral(NrM2x4Nira6Parser11BoolLiteral* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_Bool Nr_value);
 NrM2x4Nira6Parser11BoolLiteral* NrnM2x4Nira6Parser11BoolLiteral(NrM2x4Nira6Parser5Range Nr_range, Nr_Bool Nr_value);
 
 static void NrdM2x4Nira6Parser11ByteLiteral(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser11ByteLiteral = {
+typedef struct NryVt_NrM2x4Nira6Parser11ByteLiteral {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser11ByteLiteral;
+
+static const NryVt_NrM2x4Nira6Parser11ByteLiteral NryVtable_NrM2x4Nira6Parser11ByteLiteral = {
 };
 
 void NrcM2x4Nira6Parser11ByteLiteral(NrM2x4Nira6Parser11ByteLiteral* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_Byte Nr_value);
 NrM2x4Nira6Parser11ByteLiteral* NrnM2x4Nira6Parser11ByteLiteral(NrM2x4Nira6Parser5Range Nr_range, Nr_Byte Nr_value);
 
 static void NrdM2x4Nira6Parser10IntLiteral(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser10IntLiteral = {
+typedef struct NryVt_NrM2x4Nira6Parser10IntLiteral {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser10IntLiteral;
+
+static const NryVt_NrM2x4Nira6Parser10IntLiteral NryVtable_NrM2x4Nira6Parser10IntLiteral = {
 };
 
 void NrcM2x4Nira6Parser10IntLiteral(NrM2x4Nira6Parser10IntLiteral* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_Int Nr_value);
 NrM2x4Nira6Parser10IntLiteral* NrnM2x4Nira6Parser10IntLiteral(NrM2x4Nira6Parser5Range Nr_range, Nr_Int Nr_value);
 
 static void NrdM2x4Nira6Parser12FloatLiteral(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser12FloatLiteral = {
+typedef struct NryVt_NrM2x4Nira6Parser12FloatLiteral {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser12FloatLiteral;
+
+static const NryVt_NrM2x4Nira6Parser12FloatLiteral NryVtable_NrM2x4Nira6Parser12FloatLiteral = {
 };
 
 void NrcM2x4Nira6Parser12FloatLiteral(NrM2x4Nira6Parser12FloatLiteral* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_Float Nr_value);
 NrM2x4Nira6Parser12FloatLiteral* NrnM2x4Nira6Parser12FloatLiteral(NrM2x4Nira6Parser5Range Nr_range, Nr_Float Nr_value);
 
 static void NrdM2x4Nira6Parser13StringLiteral(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser13StringLiteral = {
+typedef struct NryVt_NrM2x4Nira6Parser13StringLiteral {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser13StringLiteral;
+
+static const NryVt_NrM2x4Nira6Parser13StringLiteral NryVtable_NrM2x4Nira6Parser13StringLiteral = {
 };
 
 void NrcM2x4Nira6Parser13StringLiteral(NrM2x4Nira6Parser13StringLiteral* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_value);
 NrM2x4Nira6Parser13StringLiteral* NrnM2x4Nira6Parser13StringLiteral(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_value);
 
 static void NrdM2x4Nira6Parser12StringInterp(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser12StringInterp = {
+typedef struct NryVt_NrM2x4Nira6Parser12StringInterp {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser12StringInterp;
+
+static const NryVt_NrM2x4Nira6Parser12StringInterp NryVtable_NrM2x4Nira6Parser12StringInterp = {
 };
 
 void NrcM2x4Nira6Parser12StringInterp(NrM2x4Nira6Parser12StringInterp* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser4Node Nr_parts);
 NrM2x4Nira6Parser12StringInterp* NrnM2x4Nira6Parser12StringInterp(NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser4Node Nr_parts);
 
 static void NrdM2x4Nira6Parser11ListLiteral(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser11ListLiteral = {
+typedef struct NryVt_NrM2x4Nira6Parser11ListLiteral {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser11ListLiteral;
+
+static const NryVt_NrM2x4Nira6Parser11ListLiteral NryVtable_NrM2x4Nira6Parser11ListLiteral = {
 };
 
 void NrcM2x4Nira6Parser11ListLiteral(NrM2x4Nira6Parser11ListLiteral* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser4Node Nr_items);
@@ -7258,7 +7309,11 @@ void NrcM2x4Nira6Parser14HashTableEntry(NrM2x4Nira6Parser14HashTableEntry* Nr_se
 NrM2x4Nira6Parser14HashTableEntry* NrnM2x4Nira6Parser14HashTableEntry(NrM2x4Nira6Parser4Node* Nr_key, NrM2x4Nira6Parser4Node* Nr_value);
 
 static void NrdM2x4Nira6Parser16HashTableLiteral(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser16HashTableLiteral = {
+typedef struct NryVt_NrM2x4Nira6Parser16HashTableLiteral {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser16HashTableLiteral;
+
+static const NryVt_NrM2x4Nira6Parser16HashTableLiteral NryVtable_NrM2x4Nira6Parser16HashTableLiteral = {
 };
 
 void NrcM2x4Nira6Parser16HashTableLiteral(NrM2x4Nira6Parser16HashTableLiteral* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser14HashTableEntry Nr_entries);
@@ -7269,21 +7324,33 @@ void NrcM2x4Nira6Parser10TupleEntry(NrM2x4Nira6Parser10TupleEntry* Nr_self, Nr_S
 NrM2x4Nira6Parser10TupleEntry* NrnM2x4Nira6Parser10TupleEntry(Nr_String Nr_name, NrM2x4Nira6Parser4Node* Nr_value);
 
 static void NrdM2x4Nira6Parser12TupleLiteral(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser12TupleLiteral = {
+typedef struct NryVt_NrM2x4Nira6Parser12TupleLiteral {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser12TupleLiteral;
+
+static const NryVt_NrM2x4Nira6Parser12TupleLiteral NryVtable_NrM2x4Nira6Parser12TupleLiteral = {
 };
 
 void NrcM2x4Nira6Parser12TupleLiteral(NrM2x4Nira6Parser12TupleLiteral* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser10TupleEntry Nr_entries);
 NrM2x4Nira6Parser12TupleLiteral* NrnM2x4Nira6Parser12TupleLiteral(NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser10TupleEntry Nr_entries);
 
 static void NrdM2x4Nira6Parser9ParenExpr(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser9ParenExpr = {
+typedef struct NryVt_NrM2x4Nira6Parser9ParenExpr {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9ParenExpr;
+
+static const NryVt_NrM2x4Nira6Parser9ParenExpr NryVtable_NrM2x4Nira6Parser9ParenExpr = {
 };
 
 void NrcM2x4Nira6Parser9ParenExpr(NrM2x4Nira6Parser9ParenExpr* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr);
 NrM2x4Nira6Parser9ParenExpr* NrnM2x4Nira6Parser9ParenExpr(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr);
 
 static void NrdM2x4Nira6Parser11TypeLiteral(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser11TypeLiteral = {
+typedef struct NryVt_NrM2x4Nira6Parser11TypeLiteral {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser11TypeLiteral;
+
+static const NryVt_NrM2x4Nira6Parser11TypeLiteral NryVtable_NrM2x4Nira6Parser11TypeLiteral = {
 };
 
 void NrcM2x4Nira6Parser11TypeLiteral(NrM2x4Nira6Parser11TypeLiteral* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Type* Nr_type);
@@ -7294,196 +7361,308 @@ void NrcM2x4Nira6Parser12ClosureParam(NrM2x4Nira6Parser12ClosureParam* Nr_self, 
 NrM2x4Nira6Parser12ClosureParam* NrnM2x4Nira6Parser12ClosureParam(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral);
 
 static void NrdM2x4Nira6Parser14ClosureLiteral(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser14ClosureLiteral = {
+typedef struct NryVt_NrM2x4Nira6Parser14ClosureLiteral {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser14ClosureLiteral;
+
+static const NryVt_NrM2x4Nira6Parser14ClosureLiteral NryVtable_NrM2x4Nira6Parser14ClosureLiteral = {
 };
 
 void NrcM2x4Nira6Parser14ClosureLiteral(NrM2x4Nira6Parser14ClosureLiteral* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser12ClosureParam Nr_params, NrM2x4Nira6Parser11TypeLiteral* Nr_returnType, NrM2x4Nira6Parser4Node* Nr_body);
 NrM2x4Nira6Parser14ClosureLiteral* NrnM2x4Nira6Parser14ClosureLiteral(NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser12ClosureParam Nr_params, NrM2x4Nira6Parser11TypeLiteral* Nr_returnType, NrM2x4Nira6Parser4Node* Nr_body);
 
 static void NrdM2x4Nira6Parser2ID(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser2ID = {
+typedef struct NryVt_NrM2x4Nira6Parser2ID {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser2ID;
+
+static const NryVt_NrM2x4Nira6Parser2ID NryVtable_NrM2x4Nira6Parser2ID = {
 };
 
 void NrcM2x4Nira6Parser2ID(NrM2x4Nira6Parser2ID* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_symbol);
 NrM2x4Nira6Parser2ID* NrnM2x4Nira6Parser2ID(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_symbol);
 
 static void NrdM2x4Nira6Parser14ImplicitMember(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser14ImplicitMember = {
+typedef struct NryVt_NrM2x4Nira6Parser14ImplicitMember {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser14ImplicitMember;
+
+static const NryVt_NrM2x4Nira6Parser14ImplicitMember NryVtable_NrM2x4Nira6Parser14ImplicitMember = {
 };
 
 void NrcM2x4Nira6Parser14ImplicitMember(NrM2x4Nira6Parser14ImplicitMember* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_symbol);
 NrM2x4Nira6Parser14ImplicitMember* NrnM2x4Nira6Parser14ImplicitMember(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_symbol);
 
 static void NrdM2x4Nira6Parser5BinOp(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser5BinOp = {
+typedef struct NryVt_NrM2x4Nira6Parser5BinOp {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser5BinOp;
+
+static const NryVt_NrM2x4Nira6Parser5BinOp NryVtable_NrM2x4Nira6Parser5BinOp = {
 };
 
 void NrcM2x4Nira6Parser5BinOp(NrM2x4Nira6Parser5BinOp* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser2Op Nr_op, NrM2x4Nira6Parser4Node* Nr_left, NrM2x4Nira6Parser4Node* Nr_right);
 NrM2x4Nira6Parser5BinOp* NrnM2x4Nira6Parser5BinOp(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser2Op Nr_op, NrM2x4Nira6Parser4Node* Nr_left, NrM2x4Nira6Parser4Node* Nr_right);
 
 static void NrdM2x4Nira6Parser4UnOp(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser4UnOp = {
+typedef struct NryVt_NrM2x4Nira6Parser4UnOp {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser4UnOp;
+
+static const NryVt_NrM2x4Nira6Parser4UnOp NryVtable_NrM2x4Nira6Parser4UnOp = {
 };
 
 void NrcM2x4Nira6Parser4UnOp(NrM2x4Nira6Parser4UnOp* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser2Op Nr_op, NrM2x4Nira6Parser4Node* Nr_expr);
 NrM2x4Nira6Parser4UnOp* NrnM2x4Nira6Parser4UnOp(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser2Op Nr_op, NrM2x4Nira6Parser4Node* Nr_expr);
 
 static void NrdM2x4Nira6Parser9TypeCheck(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser9TypeCheck = {
+typedef struct NryVt_NrM2x4Nira6Parser9TypeCheck {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9TypeCheck;
+
+static const NryVt_NrM2x4Nira6Parser9TypeCheck NryVtable_NrM2x4Nira6Parser9TypeCheck = {
 };
 
 void NrcM2x4Nira6Parser9TypeCheck(NrM2x4Nira6Parser9TypeCheck* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral);
 NrM2x4Nira6Parser9TypeCheck* NrnM2x4Nira6Parser9TypeCheck(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral);
 
 static void NrdM2x4Nira6Parser8TypeCast(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser8TypeCast = {
+typedef struct NryVt_NrM2x4Nira6Parser8TypeCast {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser8TypeCast;
+
+static const NryVt_NrM2x4Nira6Parser8TypeCast NryVtable_NrM2x4Nira6Parser8TypeCast = {
 };
 
 void NrcM2x4Nira6Parser8TypeCast(NrM2x4Nira6Parser8TypeCast* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral);
 NrM2x4Nira6Parser8TypeCast* NrnM2x4Nira6Parser8TypeCast(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral);
 
 static void NrdM2x4Nira6Parser12MemberAccess(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser12MemberAccess = {
+typedef struct NryVt_NrM2x4Nira6Parser12MemberAccess {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser12MemberAccess;
+
+static const NryVt_NrM2x4Nira6Parser12MemberAccess NryVtable_NrM2x4Nira6Parser12MemberAccess = {
 };
 
 void NrcM2x4Nira6Parser12MemberAccess(NrM2x4Nira6Parser12MemberAccess* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_target, Nr_String Nr_member);
 NrM2x4Nira6Parser12MemberAccess* NrnM2x4Nira6Parser12MemberAccess(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_target, Nr_String Nr_member);
 
 static void NrdM2x4Nira6Parser11GenericArgs(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser11GenericArgs = {
+typedef struct NryVt_NrM2x4Nira6Parser11GenericArgs {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser11GenericArgs;
+
+static const NryVt_NrM2x4Nira6Parser11GenericArgs NryVtable_NrM2x4Nira6Parser11GenericArgs = {
 };
 
 void NrcM2x4Nira6Parser11GenericArgs(NrM2x4Nira6Parser11GenericArgs* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_target, NrAM2x4Nira6Parser11TypeLiteral Nr_args);
 NrM2x4Nira6Parser11GenericArgs* NrnM2x4Nira6Parser11GenericArgs(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_target, NrAM2x4Nira6Parser11TypeLiteral Nr_args);
 
 static void NrdM2x4Nira6Parser4Call(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser4Call = {
+typedef struct NryVt_NrM2x4Nira6Parser4Call {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser4Call;
+
+static const NryVt_NrM2x4Nira6Parser4Call NryVtable_NrM2x4Nira6Parser4Call = {
 };
 
 void NrcM2x4Nira6Parser4Call(NrM2x4Nira6Parser4Call* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_callee, NrAM2x4Nira6Parser4Node Nr_args);
 NrM2x4Nira6Parser4Call* NrnM2x4Nira6Parser4Call(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_callee, NrAM2x4Nira6Parser4Node Nr_args);
 
 static void NrdM2x4Nira6Parser9Subscript(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser9Subscript = {
+typedef struct NryVt_NrM2x4Nira6Parser9Subscript {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9Subscript;
+
+static const NryVt_NrM2x4Nira6Parser9Subscript NryVtable_NrM2x4Nira6Parser9Subscript = {
 };
 
 void NrcM2x4Nira6Parser9Subscript(NrM2x4Nira6Parser9Subscript* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_target, NrM2x4Nira6Parser4Node* Nr_index);
 NrM2x4Nira6Parser9Subscript* NrnM2x4Nira6Parser9Subscript(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_target, NrM2x4Nira6Parser4Node* Nr_index);
 
 static void NrdM2x4Nira6Parser14ErrorPropagate(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser14ErrorPropagate = {
+typedef struct NryVt_NrM2x4Nira6Parser14ErrorPropagate {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser14ErrorPropagate;
+
+static const NryVt_NrM2x4Nira6Parser14ErrorPropagate NryVtable_NrM2x4Nira6Parser14ErrorPropagate = {
 };
 
 void NrcM2x4Nira6Parser14ErrorPropagate(NrM2x4Nira6Parser14ErrorPropagate* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr);
 NrM2x4Nira6Parser14ErrorPropagate* NrnM2x4Nira6Parser14ErrorPropagate(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr);
 
 static void NrdM2x4Nira6Parser7ErrorOr(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser7ErrorOr = {
+typedef struct NryVt_NrM2x4Nira6Parser7ErrorOr {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser7ErrorOr;
+
+static const NryVt_NrM2x4Nira6Parser7ErrorOr NryVtable_NrM2x4Nira6Parser7ErrorOr = {
 };
 
 void NrcM2x4Nira6Parser7ErrorOr(NrM2x4Nira6Parser7ErrorOr* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr, NrM2x4Nira6Parser4Node* Nr_handler);
 NrM2x4Nira6Parser7ErrorOr* NrnM2x4Nira6Parser7ErrorOr(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr, NrM2x4Nira6Parser4Node* Nr_handler);
 
 static void NrdM2x4Nira6Parser9AwaitExpr(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser9AwaitExpr = {
+typedef struct NryVt_NrM2x4Nira6Parser9AwaitExpr {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9AwaitExpr;
+
+static const NryVt_NrM2x4Nira6Parser9AwaitExpr NryVtable_NrM2x4Nira6Parser9AwaitExpr = {
 };
 
 void NrcM2x4Nira6Parser9AwaitExpr(NrM2x4Nira6Parser9AwaitExpr* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr);
 NrM2x4Nira6Parser9AwaitExpr* NrnM2x4Nira6Parser9AwaitExpr(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr);
 
 static void NrdM2x4Nira6Parser4Decl(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser4Decl = {
+typedef struct NryVt_NrM2x4Nira6Parser4Decl {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser4Decl;
+
+static const NryVt_NrM2x4Nira6Parser4Decl NryVtable_NrM2x4Nira6Parser4Decl = {
 };
 
 void NrcM2x4Nira6Parser4Decl(NrM2x4Nira6Parser4Decl* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_symbol, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral, NrM2x4Nira6Parser4Node* Nr_value);
 NrM2x4Nira6Parser4Decl* NrnM2x4Nira6Parser4Decl(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_symbol, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral, NrM2x4Nira6Parser4Node* Nr_value);
 
 static void NrdM2x4Nira6Parser15TupleUnpackDecl(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser15TupleUnpackDecl = {
+typedef struct NryVt_NrM2x4Nira6Parser15TupleUnpackDecl {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser15TupleUnpackDecl;
+
+static const NryVt_NrM2x4Nira6Parser15TupleUnpackDecl NryVtable_NrM2x4Nira6Parser15TupleUnpackDecl = {
 };
 
 void NrcM2x4Nira6Parser15TupleUnpackDecl(NrM2x4Nira6Parser15TupleUnpackDecl* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrA6String Nr_symbols, NrM2x4Nira6Parser4Node* Nr_value);
 NrM2x4Nira6Parser15TupleUnpackDecl* NrnM2x4Nira6Parser15TupleUnpackDecl(NrM2x4Nira6Parser5Range Nr_range, NrA6String Nr_symbols, NrM2x4Nira6Parser4Node* Nr_value);
 
 static void NrdM2x4Nira6Parser6Assign(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser6Assign = {
+typedef struct NryVt_NrM2x4Nira6Parser6Assign {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser6Assign;
+
+static const NryVt_NrM2x4Nira6Parser6Assign NryVtable_NrM2x4Nira6Parser6Assign = {
 };
 
 void NrcM2x4Nira6Parser6Assign(NrM2x4Nira6Parser6Assign* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_target, NrM2x4Nira6Parser4Node* Nr_value);
 NrM2x4Nira6Parser6Assign* NrnM2x4Nira6Parser6Assign(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_target, NrM2x4Nira6Parser4Node* Nr_value);
 
 static void NrdM2x4Nira6Parser17TupleUnpackAssign(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser17TupleUnpackAssign = {
+typedef struct NryVt_NrM2x4Nira6Parser17TupleUnpackAssign {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser17TupleUnpackAssign;
+
+static const NryVt_NrM2x4Nira6Parser17TupleUnpackAssign NryVtable_NrM2x4Nira6Parser17TupleUnpackAssign = {
 };
 
 void NrcM2x4Nira6Parser17TupleUnpackAssign(NrM2x4Nira6Parser17TupleUnpackAssign* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser4Node Nr_targets, NrM2x4Nira6Parser4Node* Nr_value);
 NrM2x4Nira6Parser17TupleUnpackAssign* NrnM2x4Nira6Parser17TupleUnpackAssign(NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser4Node Nr_targets, NrM2x4Nira6Parser4Node* Nr_value);
 
 static void NrdM2x4Nira6Parser10AssignSelf(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser10AssignSelf = {
+typedef struct NryVt_NrM2x4Nira6Parser10AssignSelf {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser10AssignSelf;
+
+static const NryVt_NrM2x4Nira6Parser10AssignSelf NryVtable_NrM2x4Nira6Parser10AssignSelf = {
 };
 
 void NrcM2x4Nira6Parser10AssignSelf(NrM2x4Nira6Parser10AssignSelf* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser2Op Nr_op, NrM2x4Nira6Parser4Node* Nr_target, NrM2x4Nira6Parser4Node* Nr_value);
 NrM2x4Nira6Parser10AssignSelf* NrnM2x4Nira6Parser10AssignSelf(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser2Op Nr_op, NrM2x4Nira6Parser4Node* Nr_target, NrM2x4Nira6Parser4Node* Nr_value);
 
 static void NrdM2x4Nira6Parser6Return(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser6Return = {
+typedef struct NryVt_NrM2x4Nira6Parser6Return {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser6Return;
+
+static const NryVt_NrM2x4Nira6Parser6Return NryVtable_NrM2x4Nira6Parser6Return = {
 };
 
 void NrcM2x4Nira6Parser6Return(NrM2x4Nira6Parser6Return* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_value);
 NrM2x4Nira6Parser6Return* NrnM2x4Nira6Parser6Return(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_value);
 
 static void NrdM2x4Nira6Parser5Break(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser5Break = {
+typedef struct NryVt_NrM2x4Nira6Parser5Break {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser5Break;
+
+static const NryVt_NrM2x4Nira6Parser5Break NryVtable_NrM2x4Nira6Parser5Break = {
 };
 
 void NrcM2x4Nira6Parser5Break(NrM2x4Nira6Parser5Break* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_depth);
 NrM2x4Nira6Parser5Break* NrnM2x4Nira6Parser5Break(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_depth);
 
 static void NrdM2x4Nira6Parser8Continue(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser8Continue = {
+typedef struct NryVt_NrM2x4Nira6Parser8Continue {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser8Continue;
+
+static const NryVt_NrM2x4Nira6Parser8Continue NryVtable_NrM2x4Nira6Parser8Continue = {
 };
 
 void NrcM2x4Nira6Parser8Continue(NrM2x4Nira6Parser8Continue* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_depth);
 NrM2x4Nira6Parser8Continue* NrnM2x4Nira6Parser8Continue(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_depth);
 
 static void NrdM2x4Nira6Parser2If(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser2If = {
+typedef struct NryVt_NrM2x4Nira6Parser2If {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser2If;
+
+static const NryVt_NrM2x4Nira6Parser2If NryVtable_NrM2x4Nira6Parser2If = {
 };
 
 void NrcM2x4Nira6Parser2If(NrM2x4Nira6Parser2If* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_condition, NrM2x4Nira6Parser4Node* Nr_thenBranch, NrM2x4Nira6Parser4Node* Nr_elseBranch);
 NrM2x4Nira6Parser2If* NrnM2x4Nira6Parser2If(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_condition, NrM2x4Nira6Parser4Node* Nr_thenBranch, NrM2x4Nira6Parser4Node* Nr_elseBranch);
 
 static void NrdM2x4Nira6Parser6PrecIf(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser6PrecIf = {
+typedef struct NryVt_NrM2x4Nira6Parser6PrecIf {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser6PrecIf;
+
+static const NryVt_NrM2x4Nira6Parser6PrecIf NryVtable_NrM2x4Nira6Parser6PrecIf = {
 };
 
 void NrcM2x4Nira6Parser6PrecIf(NrM2x4Nira6Parser6PrecIf* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_condition, NrM2x4Nira6Parser4Node* Nr_thenBranch, NrM2x4Nira6Parser4Node* Nr_elseBranch);
 NrM2x4Nira6Parser6PrecIf* NrnM2x4Nira6Parser6PrecIf(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_condition, NrM2x4Nira6Parser4Node* Nr_thenBranch, NrM2x4Nira6Parser4Node* Nr_elseBranch);
 
 static void NrdM2x4Nira6Parser10PrecSwitch(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser10PrecSwitch = {
+typedef struct NryVt_NrM2x4Nira6Parser10PrecSwitch {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser10PrecSwitch;
+
+static const NryVt_NrM2x4Nira6Parser10PrecSwitch NryVtable_NrM2x4Nira6Parser10PrecSwitch = {
 };
 
 void NrcM2x4Nira6Parser10PrecSwitch(NrM2x4Nira6Parser10PrecSwitch* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_target, NrAM2x4Nira6Parser10SwitchCase Nr_cases);
 NrM2x4Nira6Parser10PrecSwitch* NrnM2x4Nira6Parser10PrecSwitch(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_target, NrAM2x4Nira6Parser10SwitchCase Nr_cases);
 
 static void NrdM2x4Nira6Parser9PrecConst(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser9PrecConst = {
+typedef struct NryVt_NrM2x4Nira6Parser9PrecConst {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9PrecConst;
+
+static const NryVt_NrM2x4Nira6Parser9PrecConst NryVtable_NrM2x4Nira6Parser9PrecConst = {
 };
 
 void NrcM2x4Nira6Parser9PrecConst(NrM2x4Nira6Parser9PrecConst* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_symbol, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral, NrM2x4Nira6Parser4Node* Nr_value);
 NrM2x4Nira6Parser9PrecConst* NrnM2x4Nira6Parser9PrecConst(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_symbol, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral, NrM2x4Nira6Parser4Node* Nr_value);
 
 static void NrdM2x4Nira6Parser10PrecAssert(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser10PrecAssert = {
+typedef struct NryVt_NrM2x4Nira6Parser10PrecAssert {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser10PrecAssert;
+
+static const NryVt_NrM2x4Nira6Parser10PrecAssert NryVtable_NrM2x4Nira6Parser10PrecAssert = {
 };
 
 void NrcM2x4Nira6Parser10PrecAssert(NrM2x4Nira6Parser10PrecAssert* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_condition, NrM2x4Nira6Parser4Node* Nr_message);
 NrM2x4Nira6Parser10PrecAssert* NrnM2x4Nira6Parser10PrecAssert(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_condition, NrM2x4Nira6Parser4Node* Nr_message);
 
 static void NrdM2x4Nira6Parser9PrecError(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser9PrecError = {
+typedef struct NryVt_NrM2x4Nira6Parser9PrecError {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9PrecError;
+
+static const NryVt_NrM2x4Nira6Parser9PrecError NryVtable_NrM2x4Nira6Parser9PrecError = {
 };
 
 void NrcM2x4Nira6Parser9PrecError(NrM2x4Nira6Parser9PrecError* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_message);
@@ -7494,21 +7673,33 @@ void NrcM2x4Nira6Parser10SwitchCase(NrM2x4Nira6Parser10SwitchCase* Nr_self, NrM2
 NrM2x4Nira6Parser10SwitchCase* NrnM2x4Nira6Parser10SwitchCase(NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser4Node Nr_patterns, NrM2x4Nira6Parser4Node* Nr_body);
 
 static void NrdM2x4Nira6Parser6Switch(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser6Switch = {
+typedef struct NryVt_NrM2x4Nira6Parser6Switch {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser6Switch;
+
+static const NryVt_NrM2x4Nira6Parser6Switch NryVtable_NrM2x4Nira6Parser6Switch = {
 };
 
 void NrcM2x4Nira6Parser6Switch(NrM2x4Nira6Parser6Switch* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_target, NrAM2x4Nira6Parser10SwitchCase Nr_cases);
 NrM2x4Nira6Parser6Switch* NrnM2x4Nira6Parser6Switch(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_target, NrAM2x4Nira6Parser10SwitchCase Nr_cases);
 
 static void NrdM2x4Nira6Parser5While(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser5While = {
+typedef struct NryVt_NrM2x4Nira6Parser5While {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser5While;
+
+static const NryVt_NrM2x4Nira6Parser5While NryVtable_NrM2x4Nira6Parser5While = {
 };
 
 void NrcM2x4Nira6Parser5While(NrM2x4Nira6Parser5While* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_condition, NrM2x4Nira6Parser4Node* Nr_body);
 NrM2x4Nira6Parser5While* NrnM2x4Nira6Parser5While(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_condition, NrM2x4Nira6Parser4Node* Nr_body);
 
 static void NrdM2x4Nira6Parser3For(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser3For = {
+typedef struct NryVt_NrM2x4Nira6Parser3For {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser3For;
+
+static const NryVt_NrM2x4Nira6Parser3For NryVtable_NrM2x4Nira6Parser3For = {
 };
 
 void NrcM2x4Nira6Parser3For(NrM2x4Nira6Parser3For* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_varName, NrM2x4Nira6Parser4Node* Nr_iterable, NrM2x4Nira6Parser4Node* Nr_body);
@@ -7519,56 +7710,88 @@ void NrcM2x4Nira6Parser9FuncParam(NrM2x4Nira6Parser9FuncParam* Nr_self, NrM2x4Ni
 NrM2x4Nira6Parser9FuncParam* NrnM2x4Nira6Parser9FuncParam(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral, NrM2x4Nira6Parser4Node* Nr_defaultValue);
 
 static void NrdM2x4Nira6Parser8FuncDecl(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser8FuncDecl = {
+typedef struct NryVt_NrM2x4Nira6Parser8FuncDecl {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser8FuncDecl;
+
+static const NryVt_NrM2x4Nira6Parser8FuncDecl NryVtable_NrM2x4Nira6Parser8FuncDecl = {
 };
 
 void NrcM2x4Nira6Parser8FuncDecl(NrM2x4Nira6Parser8FuncDecl* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrA6String Nr_typeParams, NrAM2x4Nira6Parser9FuncParam Nr_params, NrM2x4Nira6Parser11TypeLiteral* Nr_returnType, Nr_Bool Nr_canThrow, Nr_Bool Nr_isOpen, Nr_Bool Nr_isOverride, NrM2x4Nira6Parser4Node* Nr_body);
 NrM2x4Nira6Parser8FuncDecl* NrnM2x4Nira6Parser8FuncDecl(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrA6String Nr_typeParams, NrAM2x4Nira6Parser9FuncParam Nr_params, NrM2x4Nira6Parser11TypeLiteral* Nr_returnType, Nr_Bool Nr_canThrow, Nr_Bool Nr_isOpen, Nr_Bool Nr_isOverride, NrM2x4Nira6Parser4Node* Nr_body);
 
 static void NrdM2x4Nira6Parser10CreateDecl(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser10CreateDecl = {
+typedef struct NryVt_NrM2x4Nira6Parser10CreateDecl {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser10CreateDecl;
+
+static const NryVt_NrM2x4Nira6Parser10CreateDecl NryVtable_NrM2x4Nira6Parser10CreateDecl = {
 };
 
 void NrcM2x4Nira6Parser10CreateDecl(NrM2x4Nira6Parser10CreateDecl* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser9FuncParam Nr_params, Nr_Bool Nr_canThrow, NrM2x4Nira6Parser4Node* Nr_body, Nr_String Nr_name);
 NrM2x4Nira6Parser10CreateDecl* NrnM2x4Nira6Parser10CreateDecl(NrM2x4Nira6Parser5Range Nr_range, NrAM2x4Nira6Parser9FuncParam Nr_params, Nr_Bool Nr_canThrow, NrM2x4Nira6Parser4Node* Nr_body, Nr_String Nr_name);
 
 static void NrdM2x4Nira6Parser11DestroyDecl(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser11DestroyDecl = {
+typedef struct NryVt_NrM2x4Nira6Parser11DestroyDecl {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser11DestroyDecl;
+
+static const NryVt_NrM2x4Nira6Parser11DestroyDecl NryVtable_NrM2x4Nira6Parser11DestroyDecl = {
 };
 
 void NrcM2x4Nira6Parser11DestroyDecl(NrM2x4Nira6Parser11DestroyDecl* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_body);
 NrM2x4Nira6Parser11DestroyDecl* NrnM2x4Nira6Parser11DestroyDecl(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_body);
 
 static void NrdM2x4Nira6Parser12PropertyDecl(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser12PropertyDecl = {
+typedef struct NryVt_NrM2x4Nira6Parser12PropertyDecl {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser12PropertyDecl;
+
+static const NryVt_NrM2x4Nira6Parser12PropertyDecl NryVtable_NrM2x4Nira6Parser12PropertyDecl = {
 };
 
 void NrcM2x4Nira6Parser12PropertyDecl(NrM2x4Nira6Parser12PropertyDecl* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_symbol, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral, Nr_Bool Nr_hasGetter, Nr_Bool Nr_getterCanThrow, NrM2x4Nira6Parser4Node* Nr_getterBody, Nr_Bool Nr_hasSetter, Nr_Bool Nr_setterCanThrow, NrM2x4Nira6Parser4Node* Nr_setterBody);
 NrM2x4Nira6Parser12PropertyDecl* NrnM2x4Nira6Parser12PropertyDecl(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_symbol, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral, Nr_Bool Nr_hasGetter, Nr_Bool Nr_getterCanThrow, NrM2x4Nira6Parser4Node* Nr_getterBody, Nr_Bool Nr_hasSetter, Nr_Bool Nr_setterCanThrow, NrM2x4Nira6Parser4Node* Nr_setterBody);
 
 static void NrdM2x4Nira6Parser10StructDecl(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser10StructDecl = {
+typedef struct NryVt_NrM2x4Nira6Parser10StructDecl {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser10StructDecl;
+
+static const NryVt_NrM2x4Nira6Parser10StructDecl NryVtable_NrM2x4Nira6Parser10StructDecl = {
 };
 
 void NrcM2x4Nira6Parser10StructDecl(NrM2x4Nira6Parser10StructDecl* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrA6String Nr_typeParams, NrAM2x4Nira6Parser4Node Nr_members);
 NrM2x4Nira6Parser10StructDecl* NrnM2x4Nira6Parser10StructDecl(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrA6String Nr_typeParams, NrAM2x4Nira6Parser4Node Nr_members);
 
 static void NrdM2x4Nira6Parser9UnionDecl(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser9UnionDecl = {
+typedef struct NryVt_NrM2x4Nira6Parser9UnionDecl {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9UnionDecl;
+
+static const NryVt_NrM2x4Nira6Parser9UnionDecl NryVtable_NrM2x4Nira6Parser9UnionDecl = {
 };
 
 void NrcM2x4Nira6Parser9UnionDecl(NrM2x4Nira6Parser9UnionDecl* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrAM2x4Nira6Parser4Node Nr_members);
 NrM2x4Nira6Parser9UnionDecl* NrnM2x4Nira6Parser9UnionDecl(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrAM2x4Nira6Parser4Node Nr_members);
 
 static void NrdM2x4Nira6Parser9ClassDecl(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser9ClassDecl = {
+typedef struct NryVt_NrM2x4Nira6Parser9ClassDecl {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9ClassDecl;
+
+static const NryVt_NrM2x4Nira6Parser9ClassDecl NryVtable_NrM2x4Nira6Parser9ClassDecl = {
 };
 
 void NrcM2x4Nira6Parser9ClassDecl(NrM2x4Nira6Parser9ClassDecl* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrA6String Nr_typeParams, Nr_Bool Nr_isOpen, NrM2x4Nira6Parser11TypeLiteral* Nr_baseType, NrAM2x4Nira6Parser4Node Nr_members);
 NrM2x4Nira6Parser9ClassDecl* NrnM2x4Nira6Parser9ClassDecl(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrA6String Nr_typeParams, Nr_Bool Nr_isOpen, NrM2x4Nira6Parser11TypeLiteral* Nr_baseType, NrAM2x4Nira6Parser4Node Nr_members);
 
 static void NrdM2x4Nira6Parser13InterfaceDecl(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser13InterfaceDecl = {
+typedef struct NryVt_NrM2x4Nira6Parser13InterfaceDecl {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser13InterfaceDecl;
+
+static const NryVt_NrM2x4Nira6Parser13InterfaceDecl NryVtable_NrM2x4Nira6Parser13InterfaceDecl = {
 };
 
 void NrcM2x4Nira6Parser13InterfaceDecl(NrM2x4Nira6Parser13InterfaceDecl* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrA6String Nr_typeParams, NrAM2x4Nira6Parser4Node Nr_members);
@@ -7579,35 +7802,55 @@ void NrcM2x4Nira6Parser10EnumMember(NrM2x4Nira6Parser10EnumMember* Nr_self, NrM2
 NrM2x4Nira6Parser10EnumMember* NrnM2x4Nira6Parser10EnumMember(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrM2x4Nira6Parser4Node* Nr_value);
 
 static void NrdM2x4Nira6Parser8EnumDecl(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser8EnumDecl = {
+typedef struct NryVt_NrM2x4Nira6Parser8EnumDecl {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser8EnumDecl;
+
+static const NryVt_NrM2x4Nira6Parser8EnumDecl NryVtable_NrM2x4Nira6Parser8EnumDecl = {
 };
 
 void NrcM2x4Nira6Parser8EnumDecl(NrM2x4Nira6Parser8EnumDecl* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrAM2x4Nira6Parser10EnumMember Nr_members);
 NrM2x4Nira6Parser8EnumDecl* NrnM2x4Nira6Parser8EnumDecl(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrAM2x4Nira6Parser10EnumMember Nr_members);
 
 static void NrdM2x4Nira6Parser13TypeAliasDecl(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser13TypeAliasDecl = {
+typedef struct NryVt_NrM2x4Nira6Parser13TypeAliasDecl {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser13TypeAliasDecl;
+
+static const NryVt_NrM2x4Nira6Parser13TypeAliasDecl NryVtable_NrM2x4Nira6Parser13TypeAliasDecl = {
 };
 
 void NrcM2x4Nira6Parser13TypeAliasDecl(NrM2x4Nira6Parser13TypeAliasDecl* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrA6String Nr_typeParams, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral);
 NrM2x4Nira6Parser13TypeAliasDecl* NrnM2x4Nira6Parser13TypeAliasDecl(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_name, NrA6String Nr_typeParams, NrM2x4Nira6Parser11TypeLiteral* Nr_typeLiteral);
 
 static void NrdM2x4Nira6Parser11ForeignDecl(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser11ForeignDecl = {
+typedef struct NryVt_NrM2x4Nira6Parser11ForeignDecl {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser11ForeignDecl;
+
+static const NryVt_NrM2x4Nira6Parser11ForeignDecl NryVtable_NrM2x4Nira6Parser11ForeignDecl = {
 };
 
 void NrcM2x4Nira6Parser11ForeignDecl(NrM2x4Nira6Parser11ForeignDecl* Nr_self, NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_abi, NrAM2x4Nira6Parser4Node Nr_body);
 NrM2x4Nira6Parser11ForeignDecl* NrnM2x4Nira6Parser11ForeignDecl(NrM2x4Nira6Parser5Range Nr_range, Nr_String Nr_abi, NrAM2x4Nira6Parser4Node Nr_body);
 
 static void NrdM2x4Nira6Parser6RefAdd(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser6RefAdd = {
+typedef struct NryVt_NrM2x4Nira6Parser6RefAdd {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser6RefAdd;
+
+static const NryVt_NrM2x4Nira6Parser6RefAdd NryVtable_NrM2x4Nira6Parser6RefAdd = {
 };
 
 void NrcM2x4Nira6Parser6RefAdd(NrM2x4Nira6Parser6RefAdd* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr);
 NrM2x4Nira6Parser6RefAdd* NrnM2x4Nira6Parser6RefAdd(NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr);
 
 static void NrdM2x4Nira6Parser9RefRemove(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Node NryVtable_NrM2x4Nira6Parser9RefRemove = {
+typedef struct NryVt_NrM2x4Nira6Parser9RefRemove {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9RefRemove;
+
+static const NryVt_NrM2x4Nira6Parser9RefRemove NryVtable_NrM2x4Nira6Parser9RefRemove = {
 };
 
 void NrcM2x4Nira6Parser9RefRemove(NrM2x4Nira6Parser9RefRemove* Nr_self, NrM2x4Nira6Parser5Range Nr_range, NrM2x4Nira6Parser4Node* Nr_expr);
@@ -7736,63 +7979,99 @@ void NrcM2x4Nira6Parser4Type(NrM2x4Nira6Parser4Type* Nr_self);
 NrM2x4Nira6Parser4Type* NrnM2x4Nira6Parser4Type(void);
 
 static void NrdM2x4Nira6Parser11UnknownType(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Type NryVtable_NrM2x4Nira6Parser11UnknownType = {
+typedef struct NryVt_NrM2x4Nira6Parser11UnknownType {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser11UnknownType;
+
+static const NryVt_NrM2x4Nira6Parser11UnknownType NryVtable_NrM2x4Nira6Parser11UnknownType = {
 };
 
 void NrcM2x4Nira6Parser11UnknownType(NrM2x4Nira6Parser11UnknownType* Nr_self);
 NrM2x4Nira6Parser11UnknownType* NrnM2x4Nira6Parser11UnknownType(void);
 
 static void NrdM2x4Nira6Parser8UnitType(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Type NryVtable_NrM2x4Nira6Parser8UnitType = {
+typedef struct NryVt_NrM2x4Nira6Parser8UnitType {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser8UnitType;
+
+static const NryVt_NrM2x4Nira6Parser8UnitType NryVtable_NrM2x4Nira6Parser8UnitType = {
 };
 
 void NrcM2x4Nira6Parser8UnitType(NrM2x4Nira6Parser8UnitType* Nr_self, Nr_String Nr_symbol);
 NrM2x4Nira6Parser8UnitType* NrnM2x4Nira6Parser8UnitType(Nr_String Nr_symbol);
 
 static void NrdM2x4Nira6Parser10MemberType(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Type NryVtable_NrM2x4Nira6Parser10MemberType = {
+typedef struct NryVt_NrM2x4Nira6Parser10MemberType {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser10MemberType;
+
+static const NryVt_NrM2x4Nira6Parser10MemberType NryVtable_NrM2x4Nira6Parser10MemberType = {
 };
 
 void NrcM2x4Nira6Parser10MemberType(NrM2x4Nira6Parser10MemberType* Nr_self, NrM2x4Nira6Parser4Type* Nr_baseType, Nr_String Nr_member);
 NrM2x4Nira6Parser10MemberType* NrnM2x4Nira6Parser10MemberType(NrM2x4Nira6Parser4Type* Nr_baseType, Nr_String Nr_member);
 
 static void NrdM2x4Nira6Parser11GenericType(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Type NryVtable_NrM2x4Nira6Parser11GenericType = {
+typedef struct NryVt_NrM2x4Nira6Parser11GenericType {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser11GenericType;
+
+static const NryVt_NrM2x4Nira6Parser11GenericType NryVtable_NrM2x4Nira6Parser11GenericType = {
 };
 
 void NrcM2x4Nira6Parser11GenericType(NrM2x4Nira6Parser11GenericType* Nr_self, NrM2x4Nira6Parser4Type* Nr_baseType, NrAM2x4Nira6Parser4Type Nr_args);
 NrM2x4Nira6Parser11GenericType* NrnM2x4Nira6Parser11GenericType(NrM2x4Nira6Parser4Type* Nr_baseType, NrAM2x4Nira6Parser4Type Nr_args);
 
 static void NrdM2x4Nira6Parser12OptionalType(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Type NryVtable_NrM2x4Nira6Parser12OptionalType = {
+typedef struct NryVt_NrM2x4Nira6Parser12OptionalType {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser12OptionalType;
+
+static const NryVt_NrM2x4Nira6Parser12OptionalType NryVtable_NrM2x4Nira6Parser12OptionalType = {
 };
 
 void NrcM2x4Nira6Parser12OptionalType(NrM2x4Nira6Parser12OptionalType* Nr_self, NrM2x4Nira6Parser4Type* Nr_inner);
 NrM2x4Nira6Parser12OptionalType* NrnM2x4Nira6Parser12OptionalType(NrM2x4Nira6Parser4Type* Nr_inner);
 
 static void NrdM2x4Nira6Parser9ErrorType(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Type NryVtable_NrM2x4Nira6Parser9ErrorType = {
+typedef struct NryVt_NrM2x4Nira6Parser9ErrorType {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9ErrorType;
+
+static const NryVt_NrM2x4Nira6Parser9ErrorType NryVtable_NrM2x4Nira6Parser9ErrorType = {
 };
 
 void NrcM2x4Nira6Parser9ErrorType(NrM2x4Nira6Parser9ErrorType* Nr_self, NrM2x4Nira6Parser4Type* Nr_inner);
 NrM2x4Nira6Parser9ErrorType* NrnM2x4Nira6Parser9ErrorType(NrM2x4Nira6Parser4Type* Nr_inner);
 
 static void NrdM2x4Nira6Parser9ArrayType(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Type NryVtable_NrM2x4Nira6Parser9ArrayType = {
+typedef struct NryVt_NrM2x4Nira6Parser9ArrayType {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9ArrayType;
+
+static const NryVt_NrM2x4Nira6Parser9ArrayType NryVtable_NrM2x4Nira6Parser9ArrayType = {
 };
 
 void NrcM2x4Nira6Parser9ArrayType(NrM2x4Nira6Parser9ArrayType* Nr_self, NrM2x4Nira6Parser4Type* Nr_element);
 NrM2x4Nira6Parser9ArrayType* NrnM2x4Nira6Parser9ArrayType(NrM2x4Nira6Parser4Type* Nr_element);
 
 static void NrdM2x4Nira6Parser13HashTableType(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Type NryVtable_NrM2x4Nira6Parser13HashTableType = {
+typedef struct NryVt_NrM2x4Nira6Parser13HashTableType {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser13HashTableType;
+
+static const NryVt_NrM2x4Nira6Parser13HashTableType NryVtable_NrM2x4Nira6Parser13HashTableType = {
 };
 
 void NrcM2x4Nira6Parser13HashTableType(NrM2x4Nira6Parser13HashTableType* Nr_self, NrM2x4Nira6Parser4Type* Nr_key, NrM2x4Nira6Parser4Type* Nr_value);
 NrM2x4Nira6Parser13HashTableType* NrnM2x4Nira6Parser13HashTableType(NrM2x4Nira6Parser4Type* Nr_key, NrM2x4Nira6Parser4Type* Nr_value);
 
 static void NrdM2x4Nira6Parser9ParenType(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Type NryVtable_NrM2x4Nira6Parser9ParenType = {
+typedef struct NryVt_NrM2x4Nira6Parser9ParenType {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9ParenType;
+
+static const NryVt_NrM2x4Nira6Parser9ParenType NryVtable_NrM2x4Nira6Parser9ParenType = {
 };
 
 void NrcM2x4Nira6Parser9ParenType(NrM2x4Nira6Parser9ParenType* Nr_self, NrM2x4Nira6Parser4Type* Nr_inner);
@@ -7803,28 +8082,44 @@ void NrcM2x4Nira6Parser16TupleTypeElement(NrM2x4Nira6Parser16TupleTypeElement* N
 NrM2x4Nira6Parser16TupleTypeElement* NrnM2x4Nira6Parser16TupleTypeElement(Nr_String Nr_name, NrM2x4Nira6Parser4Type* Nr_elemType, NrM2x4Nira6Parser4Node* Nr_defaultValue);
 
 static void NrdM2x4Nira6Parser9TupleType(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Type NryVtable_NrM2x4Nira6Parser9TupleType = {
+typedef struct NryVt_NrM2x4Nira6Parser9TupleType {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9TupleType;
+
+static const NryVt_NrM2x4Nira6Parser9TupleType NryVtable_NrM2x4Nira6Parser9TupleType = {
 };
 
 void NrcM2x4Nira6Parser9TupleType(NrM2x4Nira6Parser9TupleType* Nr_self, NrAM2x4Nira6Parser16TupleTypeElement Nr_elements);
 NrM2x4Nira6Parser9TupleType* NrnM2x4Nira6Parser9TupleType(NrAM2x4Nira6Parser16TupleTypeElement Nr_elements);
 
 static void NrdM2x4Nira6Parser11ClosureType(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Type NryVtable_NrM2x4Nira6Parser11ClosureType = {
+typedef struct NryVt_NrM2x4Nira6Parser11ClosureType {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser11ClosureType;
+
+static const NryVt_NrM2x4Nira6Parser11ClosureType NryVtable_NrM2x4Nira6Parser11ClosureType = {
 };
 
 void NrcM2x4Nira6Parser11ClosureType(NrM2x4Nira6Parser11ClosureType* Nr_self, NrAM2x4Nira6Parser4Type Nr_params, NrM2x4Nira6Parser4Type* Nr_returnType);
 NrM2x4Nira6Parser11ClosureType* NrnM2x4Nira6Parser11ClosureType(NrAM2x4Nira6Parser4Type Nr_params, NrM2x4Nira6Parser4Type* Nr_returnType);
 
 static void NrdM2x4Nira6Parser12ConstIntType(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Type NryVtable_NrM2x4Nira6Parser12ConstIntType = {
+typedef struct NryVt_NrM2x4Nira6Parser12ConstIntType {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser12ConstIntType;
+
+static const NryVt_NrM2x4Nira6Parser12ConstIntType NryVtable_NrM2x4Nira6Parser12ConstIntType = {
 };
 
 void NrcM2x4Nira6Parser12ConstIntType(NrM2x4Nira6Parser12ConstIntType* Nr_self, Nr_Int Nr_value);
 NrM2x4Nira6Parser12ConstIntType* NrnM2x4Nira6Parser12ConstIntType(Nr_Int Nr_value);
 
 static void NrdM2x4Nira6Parser9UnionType(NrxObject* _obj);
-static const NryVt_NrM2x4Nira6Parser4Type NryVtable_NrM2x4Nira6Parser9UnionType = {
+typedef struct NryVt_NrM2x4Nira6Parser9UnionType {
+    char _dummy;
+} NryVt_NrM2x4Nira6Parser9UnionType;
+
+static const NryVt_NrM2x4Nira6Parser9UnionType NryVtable_NrM2x4Nira6Parser9UnionType = {
 };
 
 void NrcM2x4Nira6Parser9UnionType(NrM2x4Nira6Parser9UnionType* Nr_self, NrAM2x4Nira6Parser4Type Nr_members);
@@ -7882,7 +8177,13 @@ Nr4TaskQ1x4Bool* Nrn4TaskQ1x4Bool(void);
 
 static void Nrd11_TaskWaiterQ1x4Bool(NrxObject* _obj);
 void Nrm11_TaskWaiterQ1x4Bool_onReady(Nr11_TaskWaiterQ1x4Bool* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr11_TaskWaiterQ1x4Bool = {
+typedef struct NryVt_Nr11_TaskWaiterQ1x4Bool {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr11_TaskWaiterQ1x4Bool;
+
+static const NryVt_Nr11_TaskWaiterQ1x4Bool NryVtable_Nr11_TaskWaiterQ1x4Bool = {
     (void(*)(void*))Nrm11_TaskWaiterQ1x4Bool_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -7921,7 +8222,13 @@ Nr4TaskQ1x3Int* Nrn4TaskQ1x3Int(void);
 
 static void Nrd11_TaskWaiterQ1x3Int(NrxObject* _obj);
 void Nrm11_TaskWaiterQ1x3Int_onReady(Nr11_TaskWaiterQ1x3Int* Nr_self);
-static const NryVt_Nr4TaskQ1x3Int NryVtable_Nr11_TaskWaiterQ1x3Int = {
+typedef struct NryVt_Nr11_TaskWaiterQ1x3Int {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr11_TaskWaiterQ1x3Int;
+
+static const NryVt_Nr11_TaskWaiterQ1x3Int NryVtable_Nr11_TaskWaiterQ1x3Int = {
     (void(*)(void*))Nrm11_TaskWaiterQ1x3Int_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x3Int_onComplete,
     (void(*)(void*))Nrm4TaskQ1x3Int_cancel,
@@ -7960,7 +8267,13 @@ Nr4TaskQ1xA4Byte* Nrn4TaskQ1xA4Byte(void);
 
 static void Nrd11_TaskWaiterQ1xA4Byte(NrxObject* _obj);
 void Nrm11_TaskWaiterQ1xA4Byte_onReady(Nr11_TaskWaiterQ1xA4Byte* Nr_self);
-static const NryVt_Nr4TaskQ1xA4Byte NryVtable_Nr11_TaskWaiterQ1xA4Byte = {
+typedef struct NryVt_Nr11_TaskWaiterQ1xA4Byte {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr11_TaskWaiterQ1xA4Byte;
+
+static const NryVt_Nr11_TaskWaiterQ1xA4Byte NryVtable_Nr11_TaskWaiterQ1xA4Byte = {
     (void(*)(void*))Nrm11_TaskWaiterQ1xA4Byte_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1xA4Byte_onComplete,
     (void(*)(void*))Nrm4TaskQ1xA4Byte_cancel,
@@ -7999,7 +8312,13 @@ Nr4TaskQ1xA6String* Nrn4TaskQ1xA6String(void);
 
 static void Nrd11_TaskWaiterQ1xA6String(NrxObject* _obj);
 void Nrm11_TaskWaiterQ1xA6String_onReady(Nr11_TaskWaiterQ1xA6String* Nr_self);
-static const NryVt_Nr4TaskQ1xA6String NryVtable_Nr11_TaskWaiterQ1xA6String = {
+typedef struct NryVt_Nr11_TaskWaiterQ1xA6String {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr11_TaskWaiterQ1xA6String;
+
+static const NryVt_Nr11_TaskWaiterQ1xA6String NryVtable_Nr11_TaskWaiterQ1xA6String = {
     (void(*)(void*))Nrm11_TaskWaiterQ1xA6String_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1xA6String_onComplete,
     (void(*)(void*))Nrm4TaskQ1xA6String_cancel,
@@ -8038,7 +8357,13 @@ Nr4TaskQ1x6String* Nrn4TaskQ1x6String(void);
 
 static void Nrd11_TaskWaiterQ1x6String(NrxObject* _obj);
 void Nrm11_TaskWaiterQ1x6String_onReady(Nr11_TaskWaiterQ1x6String* Nr_self);
-static const NryVt_Nr4TaskQ1x6String NryVtable_Nr11_TaskWaiterQ1x6String = {
+typedef struct NryVt_Nr11_TaskWaiterQ1x6String {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr11_TaskWaiterQ1x6String;
+
+static const NryVt_Nr11_TaskWaiterQ1x6String NryVtable_Nr11_TaskWaiterQ1x6String = {
     (void(*)(void*))Nrm11_TaskWaiterQ1x6String_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x6String_onComplete,
     (void(*)(void*))Nrm4TaskQ1x6String_cancel,
@@ -8078,7 +8403,13 @@ Nr___Closure__root__4* Nrn18__Closure__root__4(NrK1xE6String4Void* Nr_completeCa
 
 static void Nrd15_Async_create_0(NrxObject* _obj);
 void Nrm15_Async_create_0_onReady(Nr__Async_create_0* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async_create_0 = {
+typedef struct NryVt_Nr__Async_create_0 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_create_0;
+
+static const NryVt_Nr__Async_create_0 NryVtable_Nr__Async_create_0 = {
     (void(*)(void*))Nrm15_Async_create_0_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8089,7 +8420,13 @@ Nr__Async_create_0* Nrn15_Async_create_0(Nr_String Nr_path);
 
 static void Nrd15_Async_remove_1(NrxObject* _obj);
 void Nrm15_Async_remove_1_onReady(Nr__Async_remove_1* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async_remove_1 = {
+typedef struct NryVt_Nr__Async_remove_1 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_remove_1;
+
+static const NryVt_Nr__Async_remove_1 NryVtable_Nr__Async_remove_1 = {
     (void(*)(void*))Nrm15_Async_remove_1_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8100,7 +8437,13 @@ Nr__Async_remove_1* Nrn15_Async_remove_1(Nr_String Nr_path);
 
 static void Nrd15_Async_rename_2(NrxObject* _obj);
 void Nrm15_Async_rename_2_onReady(Nr__Async_rename_2* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async_rename_2 = {
+typedef struct NryVt_Nr__Async_rename_2 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_rename_2;
+
+static const NryVt_Nr__Async_rename_2 NryVtable_Nr__Async_rename_2 = {
     (void(*)(void*))Nrm15_Async_rename_2_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8111,7 +8454,13 @@ Nr__Async_rename_2* Nrn15_Async_rename_2(Nr_String Nr_oldPath, Nr_String Nr_newP
 
 static void Nrd15_Async_exists_3(NrxObject* _obj);
 void Nrm15_Async_exists_3_onReady(Nr__Async_exists_3* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async_exists_3 = {
+typedef struct NryVt_Nr__Async_exists_3 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_exists_3;
+
+static const NryVt_Nr__Async_exists_3 NryVtable_Nr__Async_exists_3 = {
     (void(*)(void*))Nrm15_Async_exists_3_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8122,7 +8471,13 @@ Nr__Async_exists_3* Nrn15_Async_exists_3(Nr_String Nr_path);
 
 static void Nrd15_Async_isFile_4(NrxObject* _obj);
 void Nrm15_Async_isFile_4_onReady(Nr__Async_isFile_4* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async_isFile_4 = {
+typedef struct NryVt_Nr__Async_isFile_4 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_isFile_4;
+
+static const NryVt_Nr__Async_isFile_4 NryVtable_Nr__Async_isFile_4 = {
     (void(*)(void*))Nrm15_Async_isFile_4_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8133,7 +8488,13 @@ Nr__Async_isFile_4* Nrn15_Async_isFile_4(Nr_String Nr_path);
 
 static void Nrd20_Async_isDirectory_5(NrxObject* _obj);
 void Nrm20_Async_isDirectory_5_onReady(Nr__Async_isDirectory_5* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async_isDirectory_5 = {
+typedef struct NryVt_Nr__Async_isDirectory_5 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_isDirectory_5;
+
+static const NryVt_Nr__Async_isDirectory_5 NryVtable_Nr__Async_isDirectory_5 = {
     (void(*)(void*))Nrm20_Async_isDirectory_5_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8144,7 +8505,13 @@ Nr__Async_isDirectory_5* Nrn20_Async_isDirectory_5(Nr_String Nr_path);
 
 static void Nrd21_Async_isExecutable_6(NrxObject* _obj);
 void Nrm21_Async_isExecutable_6_onReady(Nr__Async_isExecutable_6* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async_isExecutable_6 = {
+typedef struct NryVt_Nr__Async_isExecutable_6 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_isExecutable_6;
+
+static const NryVt_Nr__Async_isExecutable_6 NryVtable_Nr__Async_isExecutable_6 = {
     (void(*)(void*))Nrm21_Async_isExecutable_6_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8155,7 +8522,13 @@ Nr__Async_isExecutable_6* Nrn21_Async_isExecutable_6(Nr_String Nr_path);
 
 static void Nrd16_Async_getSize_7(NrxObject* _obj);
 void Nrm16_Async_getSize_7_onReady(Nr__Async_getSize_7* Nr_self);
-static const NryVt_Nr4TaskQ1x3Int NryVtable_Nr__Async_getSize_7 = {
+typedef struct NryVt_Nr__Async_getSize_7 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_getSize_7;
+
+static const NryVt_Nr__Async_getSize_7 NryVtable_Nr__Async_getSize_7 = {
     (void(*)(void*))Nrm16_Async_getSize_7_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x3Int_onComplete,
     (void(*)(void*))Nrm4TaskQ1x3Int_cancel,
@@ -8166,7 +8539,13 @@ Nr__Async_getSize_7* Nrn16_Async_getSize_7(Nr_String Nr_path);
 
 static void Nrd24_Async_getModifiedTime_8(NrxObject* _obj);
 void Nrm24_Async_getModifiedTime_8_onReady(Nr__Async_getModifiedTime_8* Nr_self);
-static const NryVt_Nr4TaskQ1x3Int NryVtable_Nr__Async_getModifiedTime_8 = {
+typedef struct NryVt_Nr__Async_getModifiedTime_8 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_getModifiedTime_8;
+
+static const NryVt_Nr__Async_getModifiedTime_8 NryVtable_Nr__Async_getModifiedTime_8 = {
     (void(*)(void*))Nrm24_Async_getModifiedTime_8_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x3Int_onComplete,
     (void(*)(void*))Nrm4TaskQ1x3Int_cancel,
@@ -8177,7 +8556,13 @@ Nr__Async_getModifiedTime_8* Nrn24_Async_getModifiedTime_8(Nr_String Nr_path);
 
 static void Nrd17_Async_readFile_9(NrxObject* _obj);
 void Nrm17_Async_readFile_9_onReady(Nr__Async_readFile_9* Nr_self);
-static const NryVt_Nr4TaskQ1xA4Byte NryVtable_Nr__Async_readFile_9 = {
+typedef struct NryVt_Nr__Async_readFile_9 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_readFile_9;
+
+static const NryVt_Nr__Async_readFile_9 NryVtable_Nr__Async_readFile_9 = {
     (void(*)(void*))Nrm17_Async_readFile_9_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1xA4Byte_onComplete,
     (void(*)(void*))Nrm4TaskQ1xA4Byte_cancel,
@@ -8188,7 +8573,13 @@ Nr__Async_readFile_9* Nrn17_Async_readFile_9(Nr_String Nr_path);
 
 static void Nrd27_Async__writeBufferAsync_10(NrxObject* _obj);
 void Nrm27_Async__writeBufferAsync_10_onReady(Nr__Async__writeBufferAsync_10* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async__writeBufferAsync_10 = {
+typedef struct NryVt_Nr__Async__writeBufferAsync_10 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async__writeBufferAsync_10;
+
+static const NryVt_Nr__Async__writeBufferAsync_10 NryVtable_Nr__Async__writeBufferAsync_10 = {
     (void(*)(void*))Nrm27_Async__writeBufferAsync_10_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8199,7 +8590,13 @@ Nr__Async__writeBufferAsync_10* Nrn27_Async__writeBufferAsync_10(Nr_String Nr_pa
 
 static void Nrd19_Async_writeFile_11(NrxObject* _obj);
 void Nrm19_Async_writeFile_11_onReady(Nr__Async_writeFile_11* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async_writeFile_11 = {
+typedef struct NryVt_Nr__Async_writeFile_11 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_writeFile_11;
+
+static const NryVt_Nr__Async_writeFile_11 NryVtable_Nr__Async_writeFile_11 = {
     (void(*)(void*))Nrm19_Async_writeFile_11_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8210,7 +8607,13 @@ Nr__Async_writeFile_11* Nrn19_Async_writeFile_11(Nr_String Nr_path, NrA4Byte Nr_
 
 static void Nrd20_Async_removeFile_12(NrxObject* _obj);
 void Nrm20_Async_removeFile_12_onReady(Nr__Async_removeFile_12* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async_removeFile_12 = {
+typedef struct NryVt_Nr__Async_removeFile_12 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_removeFile_12;
+
+static const NryVt_Nr__Async_removeFile_12 NryVtable_Nr__Async_removeFile_12 = {
     (void(*)(void*))Nrm20_Async_removeFile_12_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8221,7 +8624,13 @@ Nr__Async_removeFile_12* Nrn20_Async_removeFile_12(Nr_String Nr_path);
 
 static void Nrd25_Async_createDirectory_13(NrxObject* _obj);
 void Nrm25_Async_createDirectory_13_onReady(Nr__Async_createDirectory_13* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async_createDirectory_13 = {
+typedef struct NryVt_Nr__Async_createDirectory_13 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_createDirectory_13;
+
+static const NryVt_Nr__Async_createDirectory_13 NryVtable_Nr__Async_createDirectory_13 = {
     (void(*)(void*))Nrm25_Async_createDirectory_13_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8232,7 +8641,13 @@ Nr__Async_createDirectory_13* Nrn25_Async_createDirectory_13(Nr_String Nr_path);
 
 static void Nrd25_Async_removeDirectory_14(NrxObject* _obj);
 void Nrm25_Async_removeDirectory_14_onReady(Nr__Async_removeDirectory_14* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async_removeDirectory_14 = {
+typedef struct NryVt_Nr__Async_removeDirectory_14 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_removeDirectory_14;
+
+static const NryVt_Nr__Async_removeDirectory_14 NryVtable_Nr__Async_removeDirectory_14 = {
     (void(*)(void*))Nrm25_Async_removeDirectory_14_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8243,7 +8658,13 @@ Nr__Async_removeDirectory_14* Nrn25_Async_removeDirectory_14(Nr_String Nr_path);
 
 static void Nrd23_Async_listDirectory_15(NrxObject* _obj);
 void Nrm23_Async_listDirectory_15_onReady(Nr__Async_listDirectory_15* Nr_self);
-static const NryVt_Nr4TaskQ1xA6String NryVtable_Nr__Async_listDirectory_15 = {
+typedef struct NryVt_Nr__Async_listDirectory_15 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_listDirectory_15;
+
+static const NryVt_Nr__Async_listDirectory_15 NryVtable_Nr__Async_listDirectory_15 = {
     (void(*)(void*))Nrm23_Async_listDirectory_15_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1xA6String_onComplete,
     (void(*)(void*))Nrm4TaskQ1xA6String_cancel,
@@ -8254,7 +8675,13 @@ Nr__Async_listDirectory_15* Nrn23_Async_listDirectory_15(Nr_String Nr_path);
 
 static void Nrd29_Async_getWorkingDirectory_16(NrxObject* _obj);
 void Nrm29_Async_getWorkingDirectory_16_onReady(Nr__Async_getWorkingDirectory_16* Nr_self);
-static const NryVt_Nr4TaskQ1x6String NryVtable_Nr__Async_getWorkingDirectory_16 = {
+typedef struct NryVt_Nr__Async_getWorkingDirectory_16 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_getWorkingDirectory_16;
+
+static const NryVt_Nr__Async_getWorkingDirectory_16 NryVtable_Nr__Async_getWorkingDirectory_16 = {
     (void(*)(void*))Nrm29_Async_getWorkingDirectory_16_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x6String_onComplete,
     (void(*)(void*))Nrm4TaskQ1x6String_cancel,
@@ -8265,7 +8692,13 @@ Nr__Async_getWorkingDirectory_16* Nrn29_Async_getWorkingDirectory_16(void);
 
 static void Nrd29_Async_setWorkingDirectory_17(NrxObject* _obj);
 void Nrm29_Async_setWorkingDirectory_17_onReady(Nr__Async_setWorkingDirectory_17* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async_setWorkingDirectory_17 = {
+typedef struct NryVt_Nr__Async_setWorkingDirectory_17 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_setWorkingDirectory_17;
+
+static const NryVt_Nr__Async_setWorkingDirectory_17 NryVtable_Nr__Async_setWorkingDirectory_17 = {
     (void(*)(void*))Nrm29_Async_setWorkingDirectory_17_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8276,7 +8709,13 @@ Nr__Async_setWorkingDirectory_17* Nrn29_Async_setWorkingDirectory_17(Nr_String N
 
 static void Nrd20_Async_readHandle_18(NrxObject* _obj);
 void Nrm20_Async_readHandle_18_onReady(Nr__Async_readHandle_18* Nr_self);
-static const NryVt_Nr4TaskQ1xA4Byte NryVtable_Nr__Async_readHandle_18 = {
+typedef struct NryVt_Nr__Async_readHandle_18 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_readHandle_18;
+
+static const NryVt_Nr__Async_readHandle_18 NryVtable_Nr__Async_readHandle_18 = {
     (void(*)(void*))Nrm20_Async_readHandle_18_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1xA4Byte_onComplete,
     (void(*)(void*))Nrm4TaskQ1xA4Byte_cancel,
@@ -8287,7 +8726,13 @@ Nr__Async_readHandle_18* Nrn20_Async_readHandle_18(Nr_Int Nr_handle, Nr_Int Nr_m
 
 static void Nrd21_Async_writeHandle_19(NrxObject* _obj);
 void Nrm21_Async_writeHandle_19_onReady(Nr__Async_writeHandle_19* Nr_self);
-static const NryVt_Nr4TaskQ1x3Int NryVtable_Nr__Async_writeHandle_19 = {
+typedef struct NryVt_Nr__Async_writeHandle_19 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_writeHandle_19;
+
+static const NryVt_Nr__Async_writeHandle_19 NryVtable_Nr__Async_writeHandle_19 = {
     (void(*)(void*))Nrm21_Async_writeHandle_19_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x3Int_onComplete,
     (void(*)(void*))Nrm4TaskQ1x3Int_cancel,
@@ -8298,7 +8743,13 @@ Nr__Async_writeHandle_19* Nrn21_Async_writeHandle_19(Nr_Int Nr_handle, NrA4Byte 
 
 static void Nrd14_Async_read_20(NrxObject* _obj);
 void Nrm14_Async_read_20_onReady(Nr__Async_read_20* Nr_self);
-static const NryVt_Nr4TaskQ1xA4Byte NryVtable_Nr__Async_read_20 = {
+typedef struct NryVt_Nr__Async_read_20 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_read_20;
+
+static const NryVt_Nr__Async_read_20 NryVtable_Nr__Async_read_20 = {
     (void(*)(void*))Nrm14_Async_read_20_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1xA4Byte_onComplete,
     (void(*)(void*))Nrm4TaskQ1xA4Byte_cancel,
@@ -8309,7 +8760,13 @@ Nr__Async_read_20* Nrn14_Async_read_20(NrM1x2IO6Stream* Nr__self, Nr_Int Nr_maxB
 
 static void Nrd19_Async__readLoop_21(NrxObject* _obj);
 void Nrm19_Async__readLoop_21_onReady(Nr__Async__readLoop_21* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async__readLoop_21 = {
+typedef struct NryVt_Nr__Async__readLoop_21 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async__readLoop_21;
+
+static const NryVt_Nr__Async__readLoop_21 NryVtable_Nr__Async__readLoop_21 = {
     (void(*)(void*))Nrm19_Async__readLoop_21_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8320,7 +8777,13 @@ Nr__Async__readLoop_21* Nrn19_Async__readLoop_21(NrM1x2IO6Stream* Nr__self, NrK1
 
 static void Nrd15_Async_write_22(NrxObject* _obj);
 void Nrm15_Async_write_22_onReady(Nr__Async_write_22* Nr_self);
-static const NryVt_Nr4TaskQ1x3Int NryVtable_Nr__Async_write_22 = {
+typedef struct NryVt_Nr__Async_write_22 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_write_22;
+
+static const NryVt_Nr__Async_write_22 NryVtable_Nr__Async_write_22 = {
     (void(*)(void*))Nrm15_Async_write_22_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x3Int_onComplete,
     (void(*)(void*))Nrm4TaskQ1x3Int_cancel,
@@ -8331,7 +8794,13 @@ Nr__Async_write_22* Nrn15_Async_write_22(NrM1x2IO6Stream* Nr__self, NrA4Byte Nr_
 
 static void Nrd14_Async_read_23(NrxObject* _obj);
 void Nrm14_Async_read_23_onReady(Nr__Async_read_23* Nr_self);
-static const NryVt_Nr4TaskQ1xA4Byte NryVtable_Nr__Async_read_23 = {
+typedef struct NryVt_Nr__Async_read_23 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_read_23;
+
+static const NryVt_Nr__Async_read_23 NryVtable_Nr__Async_read_23 = {
     (void(*)(void*))Nrm14_Async_read_23_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1xA4Byte_onComplete,
     (void(*)(void*))Nrm4TaskQ1xA4Byte_cancel,
@@ -8342,7 +8811,13 @@ Nr__Async_read_23* Nrn14_Async_read_23(Nr_Int Nr_maxBytes);
 
 static void Nrd24_Async__stdinReadLoop_24(NrxObject* _obj);
 void Nrm24_Async__stdinReadLoop_24_onReady(Nr__Async__stdinReadLoop_24* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async__stdinReadLoop_24 = {
+typedef struct NryVt_Nr__Async__stdinReadLoop_24 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async__stdinReadLoop_24;
+
+static const NryVt_Nr__Async__stdinReadLoop_24 NryVtable_Nr__Async__stdinReadLoop_24 = {
     (void(*)(void*))Nrm24_Async__stdinReadLoop_24_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8353,7 +8828,13 @@ Nr__Async__stdinReadLoop_24* Nrn24_Async__stdinReadLoop_24(NrK1xA4Byte4TaskQ1x4B
 
 static void Nrd15_Async_write_25(NrxObject* _obj);
 void Nrm15_Async_write_25_onReady(Nr__Async_write_25* Nr_self);
-static const NryVt_Nr4TaskQ1x3Int NryVtable_Nr__Async_write_25 = {
+typedef struct NryVt_Nr__Async_write_25 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_write_25;
+
+static const NryVt_Nr__Async_write_25 NryVtable_Nr__Async_write_25 = {
     (void(*)(void*))Nrm15_Async_write_25_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x3Int_onComplete,
     (void(*)(void*))Nrm4TaskQ1x3Int_cancel,
@@ -8364,7 +8845,13 @@ Nr__Async_write_25* Nrn15_Async_write_25(NrA4Byte Nr_data);
 
 static void Nrd20_Async_writeError_26(NrxObject* _obj);
 void Nrm20_Async_writeError_26_onReady(Nr__Async_writeError_26* Nr_self);
-static const NryVt_Nr4TaskQ1x3Int NryVtable_Nr__Async_writeError_26 = {
+typedef struct NryVt_Nr__Async_writeError_26 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_writeError_26;
+
+static const NryVt_Nr__Async_writeError_26 NryVtable_Nr__Async_writeError_26 = {
     (void(*)(void*))Nrm20_Async_writeError_26_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x3Int_onComplete,
     (void(*)(void*))Nrm4TaskQ1x3Int_cancel,
@@ -8375,7 +8862,13 @@ Nr__Async_writeError_26* Nrn20_Async_writeError_26(NrA4Byte Nr_data);
 
 static void Nrd28_Async__writeInitialStdin_27(NrxObject* _obj);
 void Nrm28_Async__writeInitialStdin_27_onReady(Nr__Async__writeInitialStdin_27* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async__writeInitialStdin_27 = {
+typedef struct NryVt_Nr__Async__writeInitialStdin_27 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async__writeInitialStdin_27;
+
+static const NryVt_Nr__Async__writeInitialStdin_27 NryVtable_Nr__Async__writeInitialStdin_27 = {
     (void(*)(void*))Nrm28_Async__writeInitialStdin_27_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8386,7 +8879,13 @@ Nr__Async__writeInitialStdin_27* Nrn28_Async__writeInitialStdin_27(NrM1x2IO7Proc
 
 static void Nrd20_Async__watchExit_28(NrxObject* _obj);
 void Nrm20_Async__watchExit_28_onReady(Nr__Async__watchExit_28* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async__watchExit_28 = {
+typedef struct NryVt_Nr__Async__watchExit_28 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async__watchExit_28;
+
+static const NryVt_Nr__Async__watchExit_28 NryVtable_Nr__Async__watchExit_28 = {
     (void(*)(void*))Nrm20_Async__watchExit_28_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8397,7 +8896,13 @@ Nr__Async__watchExit_28* Nrn20_Async__watchExit_28(NrM1x2IO7Process* Nr__self, N
 
 static void Nrd14_Async_read_29(NrxObject* _obj);
 void Nrm14_Async_read_29_onReady(Nr__Async_read_29* Nr_self);
-static const NryVt_Nr4TaskQ1xA4Byte NryVtable_Nr__Async_read_29 = {
+typedef struct NryVt_Nr__Async_read_29 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_read_29;
+
+static const NryVt_Nr__Async_read_29 NryVtable_Nr__Async_read_29 = {
     (void(*)(void*))Nrm14_Async_read_29_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1xA4Byte_onComplete,
     (void(*)(void*))Nrm4TaskQ1xA4Byte_cancel,
@@ -8408,7 +8913,13 @@ Nr__Async_read_29* Nrn14_Async_read_29(NrM1x2IO7Process* Nr__self, Nr_Int Nr_max
 
 static void Nrd20_Async_readStderr_30(NrxObject* _obj);
 void Nrm20_Async_readStderr_30_onReady(Nr__Async_readStderr_30* Nr_self);
-static const NryVt_Nr4TaskQ1xA4Byte NryVtable_Nr__Async_readStderr_30 = {
+typedef struct NryVt_Nr__Async_readStderr_30 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_readStderr_30;
+
+static const NryVt_Nr__Async_readStderr_30 NryVtable_Nr__Async_readStderr_30 = {
     (void(*)(void*))Nrm20_Async_readStderr_30_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1xA4Byte_onComplete,
     (void(*)(void*))Nrm4TaskQ1xA4Byte_cancel,
@@ -8419,7 +8930,13 @@ Nr__Async_readStderr_30* Nrn20_Async_readStderr_30(NrM1x2IO7Process* Nr__self, N
 
 static void Nrd20_Async_writeStdin_31(NrxObject* _obj);
 void Nrm20_Async_writeStdin_31_onReady(Nr__Async_writeStdin_31* Nr_self);
-static const NryVt_Nr4TaskQ1x3Int NryVtable_Nr__Async_writeStdin_31 = {
+typedef struct NryVt_Nr__Async_writeStdin_31 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_writeStdin_31;
+
+static const NryVt_Nr__Async_writeStdin_31 NryVtable_Nr__Async_writeStdin_31 = {
     (void(*)(void*))Nrm20_Async_writeStdin_31_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x3Int_onComplete,
     (void(*)(void*))Nrm4TaskQ1x3Int_cancel,
@@ -8430,7 +8947,13 @@ Nr__Async_writeStdin_31* Nrn20_Async_writeStdin_31(NrM1x2IO7Process* Nr__self, N
 
 static void Nrd14_Async_wait_32(NrxObject* _obj);
 void Nrm14_Async_wait_32_onReady(Nr__Async_wait_32* Nr_self);
-static const NryVt_Nr4TaskQ1x3Int NryVtable_Nr__Async_wait_32 = {
+typedef struct NryVt_Nr__Async_wait_32 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_wait_32;
+
+static const NryVt_Nr__Async_wait_32 NryVtable_Nr__Async_wait_32 = {
     (void(*)(void*))Nrm14_Async_wait_32_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x3Int_onComplete,
     (void(*)(void*))Nrm4TaskQ1x3Int_cancel,
@@ -8441,7 +8964,13 @@ Nr__Async_wait_32* Nrn14_Async_wait_32(NrM1x2IO7Process* Nr__self);
 
 static void Nrd20_Async__watchLoop_33(NrxObject* _obj);
 void Nrm20_Async__watchLoop_33_onReady(Nr__Async__watchLoop_33* Nr_self);
-static const NryVt_Nr4TaskQ1x4Bool NryVtable_Nr__Async__watchLoop_33 = {
+typedef struct NryVt_Nr__Async__watchLoop_33 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async__watchLoop_33;
+
+static const NryVt_Nr__Async__watchLoop_33 NryVtable_Nr__Async__watchLoop_33 = {
     (void(*)(void*))Nrm20_Async__watchLoop_33_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x4Bool_onComplete,
     (void(*)(void*))Nrm4TaskQ1x4Bool_cancel,
@@ -8452,7 +8981,13 @@ Nr__Async__watchLoop_33* Nrn20_Async__watchLoop_33(NrM1x2IO6Signal* Nr__self, Nr
 
 static void Nrd14_Async_wait_34(NrxObject* _obj);
 void Nrm14_Async_wait_34_onReady(Nr__Async_wait_34* Nr_self);
-static const NryVt_Nr4TaskQ1x3Int NryVtable_Nr__Async_wait_34 = {
+typedef struct NryVt_Nr__Async_wait_34 {
+    void (*onReady)(void*);
+    void (*onComplete)(void*, Nr_Int);
+    void (*cancel)(void*);
+} NryVt_Nr__Async_wait_34;
+
+static const NryVt_Nr__Async_wait_34 NryVtable_Nr__Async_wait_34 = {
     (void(*)(void*))Nrm14_Async_wait_34_onReady,
     (void(*)(void*, Nr_Int))Nrm4TaskQ1x3Int_onComplete,
     (void(*)(void*))Nrm4TaskQ1x3Int_cancel,
@@ -31291,7 +31826,7 @@ void NrmM2x4Nira8Analyzer10PassEscape_collectCandidatesStmt(NrM2x4Nira8Analyzer1
         return;
     }
     NrM2x4Nira8Analyzer19_CandidateCollector* Nry__rc_t1510 = NrnM2x4Nira8Analyzer19_CandidateCollector(Nr_self);
-    ((const NryVt_NrM2x4Nira6Parser9AstWalker*)(((NrM2x4Nira6Parser9AstWalker*)Nry__rc_t1510)->_vtable))->walkStmt((void*)Nry__rc_t1510, Nr_stmt);
+    ((const NryVt_NrM2x4Nira8Analyzer19_CandidateCollector*)(((NrM2x4Nira6Parser9AstWalker*)Nry__rc_t1510)->_vtable))->walkStmt((void*)Nry__rc_t1510, Nr_stmt);
     NrxRelease(Nry__rc_t1510);
     NrxRelease(Nr_stmt);
 }
@@ -67835,7 +68370,7 @@ void Nrc15_Async_create_0(Nr__Async_create_0* Nr_self, Nr_String Nr_path) {
     Nr_String Nry__rc_t220 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_create_0*)Nr_self)->Nr_path);
     ((Nr__Async_create_0*)Nr_self)->Nr_path = Nry__rc_t220;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_create_0*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -67914,7 +68449,7 @@ void Nrc15_Async_remove_1(Nr__Async_remove_1* Nr_self, Nr_String Nr_path) {
     Nr_String Nry__rc_t227 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_remove_1*)Nr_self)->Nr_path);
     ((Nr__Async_remove_1*)Nr_self)->Nr_path = Nry__rc_t227;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_remove_1*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -68002,7 +68537,7 @@ void Nrc15_Async_rename_2(Nr__Async_rename_2* Nr_self, Nr_String Nr_oldPath, Nr_
     Nr_String Nry__rc_t235 = Nrra6String(Nr_newPath);
     Nrrr6String(((Nr__Async_rename_2*)Nr_self)->Nr_newPath);
     ((Nr__Async_rename_2*)Nr_self)->Nr_newPath = Nry__rc_t235;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_rename_2*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_newPath);
     Nrrr6String(Nr_oldPath);
 }
@@ -68082,7 +68617,7 @@ void Nrc15_Async_exists_3(Nr__Async_exists_3* Nr_self, Nr_String Nr_path) {
     Nr_String Nry__rc_t243 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_exists_3*)Nr_self)->Nr_path);
     ((Nr__Async_exists_3*)Nr_self)->Nr_path = Nry__rc_t243;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_exists_3*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -68161,7 +68696,7 @@ void Nrc15_Async_isFile_4(Nr__Async_isFile_4* Nr_self, Nr_String Nr_path) {
     Nr_String Nry__rc_t250 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_isFile_4*)Nr_self)->Nr_path);
     ((Nr__Async_isFile_4*)Nr_self)->Nr_path = Nry__rc_t250;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_isFile_4*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -68240,7 +68775,7 @@ void Nrc20_Async_isDirectory_5(Nr__Async_isDirectory_5* Nr_self, Nr_String Nr_pa
     Nr_String Nry__rc_t257 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_isDirectory_5*)Nr_self)->Nr_path);
     ((Nr__Async_isDirectory_5*)Nr_self)->Nr_path = Nry__rc_t257;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_isDirectory_5*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -68319,7 +68854,7 @@ void Nrc21_Async_isExecutable_6(Nr__Async_isExecutable_6* Nr_self, Nr_String Nr_
     Nr_String Nry__rc_t264 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_isExecutable_6*)Nr_self)->Nr_path);
     ((Nr__Async_isExecutable_6*)Nr_self)->Nr_path = Nry__rc_t264;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_isExecutable_6*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -68398,7 +68933,7 @@ void Nrc16_Async_getSize_7(Nr__Async_getSize_7* Nr_self, Nr_String Nr_path) {
     Nr_String Nry__rc_t271 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_getSize_7*)Nr_self)->Nr_path);
     ((Nr__Async_getSize_7*)Nr_self)->Nr_path = Nry__rc_t271;
-    ((const NryVt_Nr4TaskQ1x3Int*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_getSize_7*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -68477,7 +69012,7 @@ void Nrc24_Async_getModifiedTime_8(Nr__Async_getModifiedTime_8* Nr_self, Nr_Stri
     Nr_String Nry__rc_t278 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_getModifiedTime_8*)Nr_self)->Nr_path);
     ((Nr__Async_getModifiedTime_8*)Nr_self)->Nr_path = Nry__rc_t278;
-    ((const NryVt_Nr4TaskQ1x3Int*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_getModifiedTime_8*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -68608,7 +69143,7 @@ void Nrc17_Async_readFile_9(Nr__Async_readFile_9* Nr_self, Nr_String Nr_path) {
     Nr_String Nry__rc_t285 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_readFile_9*)Nr_self)->Nr_path);
     ((Nr__Async_readFile_9*)Nr_self)->Nr_path = Nry__rc_t285;
-    ((const NryVt_Nr4TaskQ1xA4Byte*)(((Nr4TaskQ1xA4Byte*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_readFile_9*)(((Nr4TaskQ1xA4Byte*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -68742,7 +69277,7 @@ void Nrc27_Async__writeBufferAsync_10(Nr__Async__writeBufferAsync_10* Nr_self, N
     NrxRelease(((Nr__Async__writeBufferAsync_10*)Nr_self)->Nr_buffer);
     ((Nr__Async__writeBufferAsync_10*)Nr_self)->Nr_buffer = Nry__rc_t296;
     ((Nr__Async__writeBufferAsync_10*)Nr_self)->Nr_count = Nr_count;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async__writeBufferAsync_10*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrxRelease(Nr_buffer);
     Nrrr6String(Nr_path);
 }
@@ -68872,7 +69407,7 @@ void Nrc19_Async_writeFile_11(Nr__Async_writeFile_11* Nr_self, Nr_String Nr_path
     NrA4Byte Nry__rc_t306 = NrraA4Byte(Nr_data);
     NrrrA4Byte(((Nr__Async_writeFile_11*)Nr_self)->Nr_data);
     ((Nr__Async_writeFile_11*)Nr_self)->Nr_data = Nry__rc_t306;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_writeFile_11*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrrrA4Byte(Nr_data);
     Nrrr6String(Nr_path);
 }
@@ -68952,7 +69487,7 @@ void Nrc20_Async_removeFile_12(Nr__Async_removeFile_12* Nr_self, Nr_String Nr_pa
     Nr_String Nry__rc_t317 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_removeFile_12*)Nr_self)->Nr_path);
     ((Nr__Async_removeFile_12*)Nr_self)->Nr_path = Nry__rc_t317;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_removeFile_12*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -69031,7 +69566,7 @@ void Nrc25_Async_createDirectory_13(Nr__Async_createDirectory_13* Nr_self, Nr_St
     Nr_String Nry__rc_t324 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_createDirectory_13*)Nr_self)->Nr_path);
     ((Nr__Async_createDirectory_13*)Nr_self)->Nr_path = Nry__rc_t324;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_createDirectory_13*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -69110,7 +69645,7 @@ void Nrc25_Async_removeDirectory_14(Nr__Async_removeDirectory_14* Nr_self, Nr_St
     Nr_String Nry__rc_t331 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_removeDirectory_14*)Nr_self)->Nr_path);
     ((Nr__Async_removeDirectory_14*)Nr_self)->Nr_path = Nry__rc_t331;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_removeDirectory_14*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -69191,7 +69726,7 @@ void Nrc23_Async_listDirectory_15(Nr__Async_listDirectory_15* Nr_self, Nr_String
     Nr_String Nry__rc_t338 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_listDirectory_15*)Nr_self)->Nr_path);
     ((Nr__Async_listDirectory_15*)Nr_self)->Nr_path = Nry__rc_t338;
-    ((const NryVt_Nr4TaskQ1xA6String*)(((Nr4TaskQ1xA6String*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_listDirectory_15*)(((Nr4TaskQ1xA6String*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -69263,7 +69798,7 @@ void Nrm29_Async_getWorkingDirectory_16_onReady(Nr__Async_getWorkingDirectory_16
 void Nrc29_Async_getWorkingDirectory_16(Nr__Async_getWorkingDirectory_16* Nr_self) {
     (void)Nr_self;
     ((Nr__Async_getWorkingDirectory_16*)Nr_self)->Nr__state = 0LL;
-    ((const NryVt_Nr4TaskQ1x6String*)(((Nr4TaskQ1x6String*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_getWorkingDirectory_16*)(((Nr4TaskQ1x6String*)Nr_self)->_vtable))->onReady((void*)Nr_self);
 }
 
 Nr__Async_getWorkingDirectory_16* Nrn29_Async_getWorkingDirectory_16(void) {
@@ -69341,7 +69876,7 @@ void Nrc29_Async_setWorkingDirectory_17(Nr__Async_setWorkingDirectory_17* Nr_sel
     Nr_String Nry__rc_t352 = Nrra6String(Nr_path);
     Nrrr6String(((Nr__Async_setWorkingDirectory_17*)Nr_self)->Nr_path);
     ((Nr__Async_setWorkingDirectory_17*)Nr_self)->Nr_path = Nry__rc_t352;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_setWorkingDirectory_17*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     Nrrr6String(Nr_path);
 }
 
@@ -69442,7 +69977,7 @@ void Nrc20_Async_readHandle_18(Nr__Async_readHandle_18* Nr_self, Nr_Int Nr_handl
     ((Nr__Async_readHandle_18*)Nr_self)->Nr__state = 0LL;
     ((Nr__Async_readHandle_18*)Nr_self)->Nr_handle = Nr_handle;
     ((Nr__Async_readHandle_18*)Nr_self)->Nr_maxBytes = Nr_maxBytes;
-    ((const NryVt_Nr4TaskQ1xA4Byte*)(((Nr4TaskQ1xA4Byte*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_readHandle_18*)(((Nr4TaskQ1xA4Byte*)Nr_self)->_vtable))->onReady((void*)Nr_self);
 }
 
 Nr__Async_readHandle_18* Nrn20_Async_readHandle_18(Nr_Int Nr_handle, Nr_Int Nr_maxBytes) {
@@ -69562,7 +70097,7 @@ void Nrc21_Async_writeHandle_19(Nr__Async_writeHandle_19* Nr_self, Nr_Int Nr_han
     NrA4Byte Nry__rc_t367 = NrraA4Byte(Nr_data);
     NrrrA4Byte(((Nr__Async_writeHandle_19*)Nr_self)->Nr_data);
     ((Nr__Async_writeHandle_19*)Nr_self)->Nr_data = Nry__rc_t367;
-    ((const NryVt_Nr4TaskQ1x3Int*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_writeHandle_19*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrrrA4Byte(Nr_data);
 }
 
@@ -69638,7 +70173,7 @@ void Nrc14_Async_read_20(Nr__Async_read_20* Nr_self, NrM1x2IO6Stream* Nr__self, 
     NrxRelease(((Nr__Async_read_20*)Nr_self)->Nr__self);
     ((Nr__Async_read_20*)Nr_self)->Nr__self = Nry__rc_t375;
     ((Nr__Async_read_20*)Nr_self)->Nr_maxBytes = Nr_maxBytes;
-    ((const NryVt_Nr4TaskQ1xA4Byte*)(((Nr4TaskQ1xA4Byte*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_read_20*)(((Nr4TaskQ1xA4Byte*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrxRelease(Nr__self);
 }
 
@@ -69776,7 +70311,7 @@ void Nrc19_Async__readLoop_21(Nr__Async__readLoop_21* Nr_self, NrM1x2IO6Stream* 
     NrxRelease(((Nr__Async__readLoop_21*)Nr_self)->Nr_callback);
     ((Nr__Async__readLoop_21*)Nr_self)->Nr_callback = Nry__rc_t382;
     ((Nr__Async__readLoop_21*)Nr_self)->Nr_maxBytes = Nr_maxBytes;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async__readLoop_21*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrxRelease(Nr_callback);
     NrxRelease(Nr__self);
 }
@@ -69855,7 +70390,7 @@ void Nrc15_Async_write_22(Nr__Async_write_22* Nr_self, NrM1x2IO6Stream* Nr__self
     NrA4Byte Nry__rc_t393 = NrraA4Byte(Nr_data);
     NrrrA4Byte(((Nr__Async_write_22*)Nr_self)->Nr_data);
     ((Nr__Async_write_22*)Nr_self)->Nr_data = Nry__rc_t393;
-    ((const NryVt_Nr4TaskQ1x3Int*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_write_22*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrrrA4Byte(Nr_data);
     NrxRelease(Nr__self);
 }
@@ -69927,7 +70462,7 @@ void Nrc14_Async_read_23(Nr__Async_read_23* Nr_self, Nr_Int Nr_maxBytes) {
     (void)Nr_self;
     ((Nr__Async_read_23*)Nr_self)->Nr__state = 0LL;
     ((Nr__Async_read_23*)Nr_self)->Nr_maxBytes = Nr_maxBytes;
-    ((const NryVt_Nr4TaskQ1xA4Byte*)(((Nr4TaskQ1xA4Byte*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_read_23*)(((Nr4TaskQ1xA4Byte*)Nr_self)->_vtable))->onReady((void*)Nr_self);
 }
 
 Nr__Async_read_23* Nrn14_Async_read_23(Nr_Int Nr_maxBytes) {
@@ -70057,7 +70592,7 @@ void Nrc24_Async__stdinReadLoop_24(Nr__Async__stdinReadLoop_24* Nr_self, NrK1xA4
     NrxRelease(((Nr__Async__stdinReadLoop_24*)Nr_self)->Nr_callback);
     ((Nr__Async__stdinReadLoop_24*)Nr_self)->Nr_callback = Nry__rc_t403;
     ((Nr__Async__stdinReadLoop_24*)Nr_self)->Nr_maxBytes = Nr_maxBytes;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async__stdinReadLoop_24*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrxRelease(Nr_callback);
 }
 
@@ -70130,7 +70665,7 @@ void Nrc15_Async_write_25(Nr__Async_write_25* Nr_self, NrA4Byte Nr_data) {
     NrA4Byte Nry__rc_t413 = NrraA4Byte(Nr_data);
     NrrrA4Byte(((Nr__Async_write_25*)Nr_self)->Nr_data);
     ((Nr__Async_write_25*)Nr_self)->Nr_data = Nry__rc_t413;
-    ((const NryVt_Nr4TaskQ1x3Int*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_write_25*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrrrA4Byte(Nr_data);
 }
 
@@ -70203,7 +70738,7 @@ void Nrc20_Async_writeError_26(Nr__Async_writeError_26* Nr_self, NrA4Byte Nr_dat
     NrA4Byte Nry__rc_t418 = NrraA4Byte(Nr_data);
     NrrrA4Byte(((Nr__Async_writeError_26*)Nr_self)->Nr_data);
     ((Nr__Async_writeError_26*)Nr_self)->Nr_data = Nry__rc_t418;
-    ((const NryVt_Nr4TaskQ1x3Int*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_writeError_26*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrrrA4Byte(Nr_data);
 }
 
@@ -70277,7 +70812,7 @@ void Nrc28_Async__writeInitialStdin_27(Nr__Async__writeInitialStdin_27* Nr_self,
     NrA4Byte Nry__rc_t424 = NrraA4Byte(Nr_data);
     NrrrA4Byte(((Nr__Async__writeInitialStdin_27*)Nr_self)->Nr_data);
     ((Nr__Async__writeInitialStdin_27*)Nr_self)->Nr_data = Nry__rc_t424;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async__writeInitialStdin_27*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrrrA4Byte(Nr_data);
     NrxRelease(Nr__self);
 }
@@ -70381,7 +70916,7 @@ void Nrc20_Async__watchExit_28(Nr__Async__watchExit_28* Nr_self, NrM1x2IO7Proces
     NrK1x3Int4TaskQ1x4Bool* Nry__rc_t430 = ((NrK1x3Int4TaskQ1x4Bool*)NrxRetain(Nr_callback));
     NrxRelease(((Nr__Async__watchExit_28*)Nr_self)->Nr_callback);
     ((Nr__Async__watchExit_28*)Nr_self)->Nr_callback = Nry__rc_t430;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async__watchExit_28*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrxRelease(Nr_callback);
     NrxRelease(Nr__self);
 }
@@ -70474,7 +71009,7 @@ void Nrc14_Async_read_29(Nr__Async_read_29* Nr_self, NrM1x2IO7Process* Nr__self,
     NrxRelease(((Nr__Async_read_29*)Nr_self)->Nr__self);
     ((Nr__Async_read_29*)Nr_self)->Nr__self = Nry__rc_t439;
     ((Nr__Async_read_29*)Nr_self)->Nr_maxBytes = Nr_maxBytes;
-    ((const NryVt_Nr4TaskQ1xA4Byte*)(((Nr4TaskQ1xA4Byte*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_read_29*)(((Nr4TaskQ1xA4Byte*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrxRelease(Nr__self);
 }
 
@@ -70566,7 +71101,7 @@ void Nrc20_Async_readStderr_30(Nr__Async_readStderr_30* Nr_self, NrM1x2IO7Proces
     NrxRelease(((Nr__Async_readStderr_30*)Nr_self)->Nr__self);
     ((Nr__Async_readStderr_30*)Nr_self)->Nr__self = Nry__rc_t447;
     ((Nr__Async_readStderr_30*)Nr_self)->Nr_maxBytes = Nr_maxBytes;
-    ((const NryVt_Nr4TaskQ1xA4Byte*)(((Nr4TaskQ1xA4Byte*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_readStderr_30*)(((Nr4TaskQ1xA4Byte*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrxRelease(Nr__self);
 }
 
@@ -70660,7 +71195,7 @@ void Nrc20_Async_writeStdin_31(Nr__Async_writeStdin_31* Nr_self, NrM1x2IO7Proces
     NrA4Byte Nry__rc_t456 = NrraA4Byte(Nr_data);
     NrrrA4Byte(((Nr__Async_writeStdin_31*)Nr_self)->Nr_data);
     ((Nr__Async_writeStdin_31*)Nr_self)->Nr_data = Nry__rc_t456;
-    ((const NryVt_Nr4TaskQ1x3Int*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_writeStdin_31*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrrrA4Byte(Nr_data);
     NrxRelease(Nr__self);
 }
@@ -70749,7 +71284,7 @@ void Nrc14_Async_wait_32(Nr__Async_wait_32* Nr_self, NrM1x2IO7Process* Nr__self)
     NrM1x2IO7Process* Nry__rc_t463 = ((NrM1x2IO7Process*)NrxRetain(Nr__self));
     NrxRelease(((Nr__Async_wait_32*)Nr_self)->Nr__self);
     ((Nr__Async_wait_32*)Nr_self)->Nr__self = Nry__rc_t463;
-    ((const NryVt_Nr4TaskQ1x3Int*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_wait_32*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrxRelease(Nr__self);
 }
 
@@ -70932,7 +71467,7 @@ void Nrc20_Async__watchLoop_33(Nr__Async__watchLoop_33* Nr_self, NrM1x2IO6Signal
     NrK1x3Int4TaskQ1x4Bool* Nry__rc_t472 = ((NrK1x3Int4TaskQ1x4Bool*)NrxRetain(Nr_callback));
     NrxRelease(((Nr__Async__watchLoop_33*)Nr_self)->Nr_callback);
     ((Nr__Async__watchLoop_33*)Nr_self)->Nr_callback = Nry__rc_t472;
-    ((const NryVt_Nr4TaskQ1x4Bool*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async__watchLoop_33*)(((Nr4TaskQ1x4Bool*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrxRelease(Nr_callback);
     NrxRelease(Nr__self);
 }
@@ -71040,7 +71575,7 @@ void Nrc14_Async_wait_34(Nr__Async_wait_34* Nr_self, NrM1x2IO6Signal* Nr__self) 
     NrM1x2IO6Signal* Nry__rc_t483 = ((NrM1x2IO6Signal*)NrxRetain(Nr__self));
     NrxRelease(((Nr__Async_wait_34*)Nr_self)->Nr__self);
     ((Nr__Async_wait_34*)Nr_self)->Nr__self = Nry__rc_t483;
-    ((const NryVt_Nr4TaskQ1x3Int*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
+    ((const NryVt_Nr__Async_wait_34*)(((Nr4TaskQ1x3Int*)Nr_self)->_vtable))->onReady((void*)Nr_self);
     NrxRelease(Nr__self);
 }
 
